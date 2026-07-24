@@ -6,7 +6,7 @@ export default function Footer() {
           {/* Info Column */}
           <div className="footer-brand">
             <a href="#" className="footer-logo">
-              <i className="fas fa-hotel"></i> TripGzio<span className="brand-dot">.</span>
+              <img src="/images/PMS.svg" alt="TripGzio" className="brand-logo-img" />
             </a>
             <p className="footer-desc">
               A state-of-the-art Property Management System and room TV Casting companion designed to elevate reservations, housekeeping status sync, and guest lodging luxury.
@@ -24,11 +24,12 @@ export default function Footer() {
           <div className="footer-column">
             <h4>PMS Features</h4>
             <ul className="footer-links">
-              <li><a href="#features" className="footer-link">Front Desk Operations</a></li>
-              <li><a href="#features" className="footer-link">Housekeeping Module</a></li>
-              <li><a href="#features" className="footer-link">Point of Sale (POS)</a></li>
-              <li><a href="#features" className="footer-link">Direct Booking Engine</a></li>
-              <li><a href="#tv-spotlight" className="footer-link">Smart TV Companion</a></li>
+              <li><a href="#features-org" className="footer-link">Organization Dashboard</a></li>
+              <li><a href="#features-hierarchy" className="footer-link">System Hierarchy & Tenant Hub</a></li>
+              <li><a href="#features-properties" className="footer-link">Properties & Room Admin</a></li>
+              <li><a href="#features-analytics" className="footer-link">Performance & TV Analytics</a></li>
+              <li><a href="#features-support" className="footer-link">Customer Support & Escalation</a></li>
+              <li><a href="#features-tvcast" className="footer-link">Smart Guest TV Companion</a></li>
             </ul>
           </div>
 

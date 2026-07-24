@@ -20,7 +20,7 @@ export default function DemoForm() {
     <section className="section section-dark" id="demo-form" style={{ paddingTop: '4rem' }}>
       <div className="container">
         <div className="cta-banner">
-          <h2>Request a Live Demo & Trial</h2>
+          <h2>Start Your Free Trial</h2>
           <p>
             See how TripGzio can modernize your hotel operations and room entertainment. Complete your details below, and our team will get in touch within 24 hours.
           </p>

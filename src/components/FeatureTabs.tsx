@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 
-type TabId = 'tabFrontDesk' | 'tabTVCast' | 'tabHousekeeping' | 'tabPOS' | 'tabBooking';
+type TabId = 'tabFrontDesk' | 'tabHierarchy' | 'tabProperties' | 'tabAnalytics' | 'tabSupport' | 'tabTVCast';
 
 interface TabBadge {
   title: string;
@@ -27,37 +27,125 @@ interface TabContent {
 const tabs: TabContent[] = [
     {
       id: 'tabFrontDesk',
-      title: 'Front Desk',
-      icon: 'fas fa-desktop',
-      heading: 'Centralized Hotel Front Desk',
-      description: "TripGzio's cloud front desk simplifies daily hotel operations. Instantly check guest availability on a visual room grid, manage walk-in check-ins, record reservations, block out maintenance rooms, and access check-out status from one easy-to-use interface.",
+      title: 'Org Dashboard',
+      icon: 'fas fa-chart-pie',
+      heading: 'Multi-Property Organization Dashboard',
+      description: "Monitor all hotel properties from a single executive console. Track room allocations, active connected smart devices, live guest count, pending orders, MTD revenue, and customer feedback across your entire portfolio.",
       bullets: [
-        'Drag-and-drop room allocator',
-        'Group reservations & split bills',
-        'Real-time check-in/out console',
-        'Integrated guest profile profiles'
+        'Multi-property portfolio overview (Hyderabad, Warangal, Andhra)',
+        'Real-time room occupancy & device connectivity metrics',
+        'MTD revenue tracking & pending order alerts',
+        'Unified feedback & guest announcement management'
       ],
-      buttonText: 'Request Front Desk Demo',
+      buttonText: 'Explore Org Dashboard',
       buttonLink: '#demo-form',
-      image: '/images/pms_tv_combined_dashboard.png',
-      imageAlt: 'TripGzio Front Desk PMS Display',
-      urlBar: 'pms.tripgzio.com/frontdesk',
+      image: '/images/pms_org_dashboard.jpg',
+      imageAlt: 'TripGzio Organization Dashboard Display',
+      urlBar: 'dashboard.tripgzio.com/dashboard',
       badges: [
-        { title: 'Booking Alert', value: 'Room 102 Checked In', icon: 'fas fa-check-circle', class: 'badge-tl' },
-        { title: 'Room Occupancy', value: '88% Occupied today', icon: 'fas fa-chart-line', class: 'badge-br' }
+        { title: 'Live Portfolio', value: '3 Active Properties', icon: 'fas fa-city', class: 'badge-tl' },
+        { title: 'Room Health', value: '300 Total Rooms Synced', icon: 'fas fa-check-circle', class: 'badge-br' }
+      ]
+    },
+    {
+      id: 'tabHierarchy',
+      title: 'System Hierarchy',
+      icon: 'fas fa-sitemap',
+      heading: 'Organization Hierarchy & Tenant Hub',
+      description: 'Manage enterprise organization structures with visual drill-down hierarchy trees. Assign executive roles, tenant administrators, property managers, and hotel operational staff with strict role-based access control.',
+      bullets: [
+        'Visual directory index & tenant drill-down map',
+        'Role-based access control (RBAC)',
+        'Executive, manager & staff level permissions',
+        'Multi-tenant hotel group governance'
+      ],
+      buttonText: 'Manage System Hierarchy',
+      buttonLink: '#demo-form',
+      image: '/images/pms_system_hierarchy.jpg',
+      imageAlt: 'TripGzio System Hierarchy & Tenant Hub',
+      urlBar: 'dashboard.tripgzio.com/system-hierarchy',
+      badges: [
+        { title: 'Org Hierarchy', value: 'Tenant Drill-down Mode', icon: 'fas fa-sitemap', class: 'badge-tl' },
+        { title: 'Admin Controls', value: 'Role-Based Permissions', icon: 'fas fa-user-shield', class: 'badge-br' }
+      ]
+    },
+    {
+      id: 'tabProperties',
+      title: 'Properties Admin',
+      icon: 'fas fa-building',
+      heading: 'Property & Room Capacity Management',
+      description: 'Add and configure hotel properties across multiple cities. Control subscription plan tiers, room capacity caps, connected TV devices, custom hotel branding, and automated audit logging.',
+      bullets: [
+        'Multi-city hotel management (Hyderabad, Warangal, Andhra)',
+        'Subscription plan & room capacity management',
+        'Device connection & hardware tracking',
+        'System audit logs & custom branding settings'
+      ],
+      buttonText: 'View Property Management',
+      buttonLink: '#demo-form',
+      image: '/images/pms_properties_admin.jpg',
+      imageAlt: 'TripGzio Properties Management View',
+      urlBar: 'dashboard.tripgzio.com/properties',
+      badges: [
+        { title: 'Active Hotels', value: 'Hyderabad, Warangal & Andhra', icon: 'fas fa-building', class: 'badge-tl' },
+        { title: 'Capacities', value: '100 Rooms Per Property', icon: 'fas fa-door-open', class: 'badge-br' }
+      ]
+    },
+    {
+      id: 'tabAnalytics',
+      title: 'Analytics & SLA',
+      icon: 'fas fa-chart-line',
+      heading: 'Performance & TV Streaming Analytics',
+      description: 'Deep dive into property performance metrics. Monitor in-room smart TV usage, OTT app streaming engagement, occupancy trends, revenue analytics, and Operations SLA compliance with instant CSV exports.',
+      bullets: [
+        'Smart TV & OTT streaming engagement reports',
+        'Revenue trend & occupancy rate line graphs',
+        'Operations & SLA response tracking',
+        'Filterable date ranges & 1-click CSV exports'
+      ],
+      buttonText: 'View Performance Analytics',
+      buttonLink: '#demo-form',
+      image: '/images/pms_analytics_performance.jpg',
+      imageAlt: 'TripGzio Analytics and Performance Metrics',
+      urlBar: 'dashboard.tripgzio.com/analytics',
+      badges: [
+        { title: 'TV Analytics', value: 'Live OTT & App Usage', icon: 'fas fa-chart-line', class: 'badge-tl' },
+        { title: 'CSV Exports', value: '1-Click Financial Reports', icon: 'fas fa-file-csv', class: 'badge-br' }
+      ]
+    },
+    {
+      id: 'tabSupport',
+      title: 'Customer Support',
+      icon: 'fas fa-headset',
+      heading: '4-Tier Escalation Chain & Support',
+      description: 'Resolve operational tickets swiftly through a structured 4-tier escalation path: Reception → Property Manager → Organisation Admin → Super Admin. Filter by priority, status, and track SLA response times.',
+      bullets: [
+        '4-Tier Escalation Path (Reception to Super Admin)',
+        'Priority-based support ticket dispatching',
+        'Real-time status tracking (Pending, In Progress, Completed)',
+        'Reopened ticket management & audit history'
+      ],
+      buttonText: 'Access Support Portal',
+      buttonLink: '#demo-form',
+      image: '/images/pms_support_escalation.jpg',
+      imageAlt: 'TripGzio Customer Support Escalation Chain',
+      urlBar: 'dashboard.tripgzio.com/customer-support',
+      badges: [
+        { title: 'Escalation Chain', value: 'Reception → Org → Super Admin', icon: 'fas fa-headset', class: 'badge-tl' },
+        { title: 'SLA Tracking', value: 'Priority Ticket Resolution', icon: 'fas fa-shield-alt', class: 'badge-br' }
       ]
     },
     {
       id: 'tabTVCast',
-      title: 'TripGzio TV',
+      title: 'Smart TV Companion',
       icon: 'fas fa-tv',
-      heading: 'In-Room Guest TV Companion',
-      description: 'Delight guests with a personalized TV welcome screen the second they open their room door. Integrated with our PMS, TripGzio TV lets guests safely cast Netflix or YouTube, order meals, view room charges, and request check-out directly from their bedroom screen.',
+      heading: 'In-Room Guest TV & Casting Companion',
+      description: 'Transform in-room televisions into interactive guest hubs. Guests cast content securely from their mobile devices without saving credentials, view room folios, order F&B, and request express check-out.',
       bullets: [
-        'Secure casting (No password leak)',
-        'Digital room service menu',
-        'Real-time room folio on screen',
-        'Express checkout from TV remote'
+        'Zero-password guest casting (Netflix/YouTube)',
+        'Interactive room service menu on TV',
+        'Live PMS room bill & order tracking',
+        'Express checkout via TV remote'
       ],
       buttonText: 'Explore TV Features',
       buttonLink: '#tv-spotlight',
@@ -66,229 +154,81 @@ const tabs: TabContent[] = [
       urlBar: 'tv.tripgzio.com/?room=204',
       badges: [
         { title: 'Active Cast', value: 'Phone -> Room TV', icon: 'fas fa-mobile-alt', class: 'badge-tl' },
-        { title: 'Smart Sync', value: 'Live folio connected', icon: 'fas fa-sync-alt', class: 'badge-br' }
-      ]
-    },
-    {
-      id: 'tabHousekeeping',
-      title: 'Housekeeping',
-      icon: 'fas fa-broom',
-      heading: 'Automated Housekeeping Management',
-      description: 'Streamline room cleaning schedules and staff assignments. When a room is marked clean by your team on their mobile companion app, the PMS and Front Desk grid update instantly, allowing immediate check-in for arriving guests and setting welcome screens active.',
-      bullets: [
-        'Real-time room cleaning status',
-        'Housekeeper assignment & scheduling',
-        'Discrepancy & maintenance reports',
-        'Mobile updates from housekeeper staff'
-      ],
-      buttonText: 'See Housekeeping Console',
-      buttonLink: '#demo-form',
-      image: '/images/housekeeping_dashboard.png',
-      imageAlt: 'TripGzio Housekeeping Operations',
-      urlBar: 'housekeeping.tripgzio.com/schedule',
-      badges: [
-        { title: 'Staff Alert', value: 'Room 304 marked CLEAN', icon: 'fas fa-broom', class: 'badge-tl' },
-        { title: 'Auto Refresh', value: 'Front desk desk synced', icon: 'fas fa-check-circle', class: 'badge-br' }
-      ]
-    },
-    {
-      id: 'tabPOS',
-      title: 'Point of Sale',
-      icon: 'fas fa-utensils',
-      heading: 'Point of Sale (POS) Folio Routing',
-      description: 'Coordinate all revenue-generating outlets across your property. Whether a guest is ordering F&B at the hotel restaurant, booking a session at the spa, or setting up a tour package, post charges instantly and securely straight to their primary room bill folio.',
-      bullets: [
-        'Unlimited POS outlets setup',
-        'Direct guest room folio routing',
-        'Restaurant tables & orders layout',
-        'Detailed sales & tax invoicing'
-      ],
-      buttonText: 'Discover POS Modules',
-      buttonLink: '#demo-form',
-      image: '/images/pos_billing_dashboard.png',
-      imageAlt: 'TripGzio POS integration',
-      urlBar: 'pos.tripgzio.com/billing',
-      badges: [
-        { title: 'Folio Routed', value: 'Restaurant -> Room 302', icon: 'fas fa-receipt', class: 'badge-tl' },
-        { title: 'Revenue Hub', value: '+$1,420 POS Sales', icon: 'fas fa-dollar-sign', class: 'badge-br' }
-      ]
-    },
-    {
-      id: 'tabBooking',
-      title: 'Booking Engine',
-      icon: 'fas fa-globe',
-      heading: 'Direct Web Booking Engine',
-      description: 'Eliminate OTA commissions and drive direct bookings on your website. The Booking Engine updates room availability and rates in real-time, processes credit cards securely, supports multi-currencies, and automatically syncs reservations into the PMS grid.',
-      bullets: [
-        'Real-time inventory & rates sync',
-        'Multi-language & currencies support',
-        'Integrated promo codes engine',
-        'Mobile-optimized booking steps'
-      ],
-      buttonText: 'Integrate Web Engine',
-      buttonLink: '#demo-form',
-      image: '/images/booking_engine_interface.png',
-      imageAlt: 'TripGzio Web Booking Engine',
-      urlBar: 'book.kokotel-hotels.com/search',
-      badges: [
-        { title: 'Direct Booking', value: 'New booking from Web', icon: 'fas fa-globe', class: 'badge-tl' },
-        { title: 'Saving Alert', value: 'Saved $45 OTA fee', icon: 'fas fa-shield-alt', class: 'badge-br' }
+        { title: 'Smart Sync', value: 'Live Folio Connected', icon: 'fas fa-sync-alt', class: 'badge-br' }
       ]
     }
   ];
 
 export default function FeatureTabs() {
-  const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const isManualScrolling = useRef(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const container = containerRef.current;
-      if (!container) return;
-
-      if (isManualScrolling.current) return;
-
-      const isMobile = window.innerWidth < 1024;
-
-      if (isMobile) {
-        // Mobile scroll-spy: Detect which slide block is currently in view
-        let activeIdx = 0;
-        const targetY = 150; // threshold line just below the sticky mobile headers
-
-        tabs.forEach((tab, index) => {
-          const el = document.getElementById(`content-${tab.id}`);
-          if (el) {
-            const rect = el.getBoundingClientRect();
-            // Check if card is occupying the active region
-            if (rect.top <= targetY + 120 && rect.bottom >= targetY) {
-              activeIdx = index;
-            }
-          }
-        });
-        
-        setActiveIndex(activeIdx);
-      } else {
-        // Desktop progress scroll-spy
-        const rect = container.getBoundingClientRect();
-        const viewportHeight = window.innerHeight;
-        const stickyTop = 110;
-        
-        const startScrollY = rect.top - stickyTop;
-        const totalScrollable = container.clientHeight - viewportHeight + stickyTop;
-        
-        if (totalScrollable <= 0) return;
-
-        const scrolled = -startScrollY;
-        const progress = Math.min(Math.max(scrolled / totalScrollable, 0), 1);
-
-        const index = Math.min(
-          tabs.length - 1,
-          Math.floor(progress * tabs.length)
-        );
-        
-        setActiveIndex(index);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll);
-    
-    handleScroll();
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-    };
-  }, []);
-
-  const handleNavClick = useCallback((index: number) => {
-    const container = containerRef.current;
-    if (!container) return;
-
+  const handleTabClick = useCallback((index: number) => {
     setActiveIndex(index);
-    isManualScrolling.current = true;
-
-    const isMobile = window.innerWidth < 1024;
-
-    if (isMobile) {
-      const tabId = tabs[index].id;
-      const el = document.getElementById(`content-${tabId}`);
-      if (el) {
-        // Mobile offset: 80px (header) + 55px (mobile horiz nav) + 15px margin = 150px
-        const yOffset = -150;
-        const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-        window.scrollTo({
-          top: y,
-          behavior: 'smooth'
-        });
-      }
-    } else {
-      const stickyTop = 110;
-      const containerTop = container.getBoundingClientRect().top + window.pageYOffset;
-      const totalScrollable = container.clientHeight - window.innerHeight + stickyTop;
-      
-      // Position target scroll offset in the center of the slide's active scroll region
-      const targetProgress = (index + 0.5) / tabs.length;
-      const targetScrollY = containerTop - stickyTop + (targetProgress * totalScrollable);
-      
-      window.scrollTo({
-        top: targetScrollY,
-        behavior: 'smooth'
-      });
-    }
-
-    setTimeout(() => {
-      isManualScrolling.current = false;
-    }, 850);
   }, []);
 
   useEffect(() => {
     const hashToIndex: Record<string, number> = {
+      '#features': 0,
       '#features-frontdesk': 0,
-      '#features-tvcast': 1,
-      '#features-housekeeping': 2,
-      '#features-pos': 3,
-      '#features-booking': 4,
+      '#features-org': 0,
+      '#features-hierarchy': 1,
+      '#features-properties': 2,
+      '#features-analytics': 3,
+      '#features-support': 4,
+      '#features-tvcast': 5,
     };
 
     const handleHashChange = () => {
       const hash = window.location.hash;
       const index = hashToIndex[hash];
       if (index !== undefined) {
-        setTimeout(() => {
-          handleNavClick(index);
-        }, 150);
+        setActiveIndex(index);
+        const section = document.getElementById('features');
+        if (section) {
+          const isMobile = window.innerWidth < 1024;
+          const yOffset = isMobile ? -140 : -100;
+          const y = section.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({
+            top: y,
+            behavior: 'smooth'
+          });
+        }
       }
     };
 
     window.addEventListener('hashchange', handleHashChange);
     
-    if (window.location.hash) {
-      handleHashChange();
+    if (window.location.hash && hashToIndex[window.location.hash] !== undefined) {
+      setActiveIndex(hashToIndex[window.location.hash]);
     }
 
     return () => {
       window.removeEventListener('hashchange', handleHashChange);
     };
-  }, [handleNavClick]);
+  }, []);
 
   useEffect(() => {
     const activeBtn = document.getElementById(`tabBtn${tabs[activeIndex].id.replace('tab', '')}`);
-    if (activeBtn) {
-      activeBtn.scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
-        inline: 'center'
+    const navContainer = document.getElementById('featuresTabsControl');
+    if (activeBtn && navContainer) {
+      const btnOffsetLeft = activeBtn.offsetLeft;
+      const btnWidth = activeBtn.offsetWidth;
+      const navWidth = navContainer.offsetWidth;
+      navContainer.scrollTo({
+        left: btnOffsetLeft - navWidth / 2 + btnWidth / 2,
+        behavior: 'smooth'
       });
     }
   }, [activeIndex]);
 
+  const activeTab = tabs[activeIndex];
+  const isEven = activeIndex % 2 === 1;
+
   return (
-    <>
-      {/* Centered Heading and Subheading above the sticky slideshow container */}
-      <div className="features-header-section text-center">
-        <div className="container">
+    <section className="section section-light features-tabs-section" id="features">
+      <div className="container">
+        {/* Section Heading */}
+        <div className="text-center" style={{ marginBottom: '2.5rem' }}>
           <h2 className="section-title" id="featuresSectionTitle">
             All-in-One Hotel PMS Features
           </h2>
@@ -296,122 +236,86 @@ export default function FeatureTabs() {
             A user-friendly, cloud-based platform that simplifies hotel management—from front desk check-ins to housekeeping task updates, integrated POS billing, and real-time smart TV casting.
           </p>
         </div>
-      </div>
 
-      {/* Tall Scroll Track Container */}
-      <section 
-        ref={containerRef} 
-        className="section section-light features-scrollspy-section" 
-        id="features"
-        style={{ height: '420vh', position: 'relative', marginTop: '-2rem' }}
-      >
-        {/* Sticky Wrapper */}
-        <div className="features-sticky-wrapper">
-          <div className="container">
-            <div className="features-scrollspy-layout">
+        {/* Capsule Navigation Pills */}
+        <div className="features-capsule-nav" id="featuresTabsControl">
+          {tabs.map((tab, index) => (
+            <button
+              key={tab.id}
+              className={`feature-capsule ${activeIndex === index ? 'active' : ''}`}
+              onClick={() => handleTabClick(index)}
+              id={`tabBtn${tab.id.replace('tab', '')}`}
+            >
+              <i className={tab.icon}></i>
+              <span>{tab.title}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Active Tab Content */}
+        <div className="features-tab-panel" id="featuresTabsContent">
+          <div
+            key={activeTab.id}
+            className={`feature-scroll-block ${isEven ? 'layout-reverse' : ''}`}
+            id={`content-${activeTab.id}`}
+          >
+            {/* Text Content */}
+            <div className="feature-block-info">
+              <h3>
+                <i className={activeTab.icon}></i> {activeTab.heading}
+              </h3>
+              <p>{activeTab.description}</p>
               
-              {/* Left Column: Sticky Sidebar containing ONLY features navigation */}
-              <div className="features-sidebar-sticky">
-                <div className="feature-scroll-nav" id="featuresTabsControl">
-                  {tabs.map((tab, index) => {
-                    const isRevealed = index <= activeIndex;
-                    return (
-                      <button
-                        key={tab.id}
-                        className={`feature-nav-item ${activeIndex === index ? 'active' : ''} ${isRevealed ? 'revealed' : ''}`}
-                        onClick={() => handleNavClick(index)}
-                        id={`tabBtn${tab.id.replace('tab', '')}`}
-                      >
-                        <span className="feature-nav-dot"></span>
-                        <i className={tab.icon}></i>
-                        <span className="feature-nav-label">{tab.title}</span>
-                      </button>
-                    );
-                  })}
+              <ul className="feature-block-bullets">
+                {activeTab.bullets.map((bullet, idx) => (
+                  <li key={idx} className="feature-block-bullet">
+                    <i className="fas fa-check-circle"></i> {bullet}
+                  </li>
+                ))}
+              </ul>
+              
+              <a href={activeTab.buttonLink} className="btn btn-primary">
+                {activeTab.buttonText}
+              </a>
+            </div>
+
+            {/* Visual Image Showcase */}
+            <div className="feature-block-visual">
+              <div className="graphic-bg-glow"></div>
+              
+              <div className="browser-mockup">
+                <div className="browser-header">
+                  <div className="browser-dots">
+                    <span className="browser-dot red"></span>
+                    <span className="browser-dot yellow"></span>
+                    <span className="browser-dot green"></span>
+                  </div>
+                  <div className="browser-url-bar">
+                    <i className="fas fa-lock" style={{ fontSize: '0.55rem', marginRight: '4px', color: '#10b981' }}></i>
+                    {activeTab.urlBar}
+                  </div>
+                </div>
+                <div className="browser-content">
+                  <img src={activeTab.image} alt={activeTab.imageAlt} className="feature-block-img" />
                 </div>
               </div>
 
-              {/* Right Column: Absolutely Stacked Slides */}
-              <div className="features-content-slides" id="featuresTabsContent">
-                {tabs.map((tab, index) => {
-                  let slideClass = "slide-future";
-                  if (activeIndex === index) {
-                    slideClass = "slide-active";
-                  } else if (activeIndex > index) {
-                    slideClass = "slide-past";
-                  }
-
-                  return (
-                    <div
-                      key={tab.id}
-                      className={`feature-scroll-block ${slideClass}`}
-                      id={`content-${tab.id}`}
-                    >
-                      {/* Text Content */}
-                      <div className="feature-block-info">
-                        <h3>
-                          <i className={tab.icon}></i> {tab.heading}
-                        </h3>
-                        <p>{tab.description}</p>
-                        
-                        <ul className="feature-block-bullets">
-                          {tab.bullets.map((bullet, idx) => (
-                            <li key={idx} className="feature-block-bullet">
-                              <i className="fas fa-check-circle"></i> {bullet}
-                            </li>
-                          ))}
-                        </ul>
-                        
-                        <a href={tab.buttonLink} className="btn btn-primary">
-                          {tab.buttonText}
-                        </a>
-                      </div>
-
-                      {/* Visual Image Showcase with Mockups and Badges */}
-                      <div className="feature-block-visual">
-                        {/* Decorative background gradient blur */}
-                        <div className="graphic-bg-glow"></div>
-                        
-                        {/* Browser Mockup Frame */}
-                        <div className="browser-mockup">
-                          <div className="browser-header">
-                            <div className="browser-dots">
-                              <span className="browser-dot red"></span>
-                              <span className="browser-dot yellow"></span>
-                              <span className="browser-dot green"></span>
-                            </div>
-                            <div className="browser-url-bar">
-                              <i className="fas fa-lock" style={{ fontSize: '0.55rem', marginRight: '4px', color: '#10b981' }}></i>
-                              {tab.urlBar}
-                            </div>
-                          </div>
-                          <div className="browser-content">
-                            <img src={tab.image} alt={tab.imageAlt} className="feature-block-img" />
-                          </div>
-                        </div>
-
-                        {/* Floating Badges */}
-                        {tab.badges.map((badge, bIdx) => (
-                          <div key={bIdx} className={`floating-badge ${badge.class}`}>
-                            <div className="floating-badge-icon">
-                              <i className={badge.icon}></i>
-                            </div>
-                            <div className="floating-badge-text">
-                              <div className="floating-badge-title">{badge.title}</div>
-                              <div className="floating-badge-value">{badge.value}</div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
+              {/* Floating Badges */}
+              {activeTab.badges.map((badge, bIdx) => (
+                <div key={bIdx} className={`floating-badge ${badge.class}`}>
+                  <div className="floating-badge-icon">
+                    <i className={badge.icon}></i>
+                  </div>
+                  <div className="floating-badge-text">
+                    <div className="floating-badge-title">{badge.title}</div>
+                    <div className="floating-badge-value">{badge.value}</div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import FeatureTabs from './components/FeatureTabs';
@@ -9,6 +9,13 @@ import Footer from './components/Footer';
 
 export default function App() {
   const [showPromo, setShowPromo] = useState(true);
+
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
     <div className="app-root">
@@ -87,7 +94,7 @@ export default function App() {
                   <div className="tv-bullet-item"><i className="fas fa-receipt"></i> Inspect Live Folio room charges and POS receipts</div>
                   <div className="tv-bullet-item"><i className="fas fa-sign-out-alt"></i> Complete Instant Self-Checkout & get email bill</div>
                 </div>
-                <a href="#demo-form" className="btn btn-accent">Request tv.tripgzio.com Demo</a>
+                <a href="#demo-form" className="btn btn-accent">Start Smart TV Free Trial</a>
               </div>
               
               {/* Right: TV Graphic */}
