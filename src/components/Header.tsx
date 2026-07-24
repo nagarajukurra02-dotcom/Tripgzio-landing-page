@@ -85,39 +85,33 @@ export default function Header() {
             </a>
             <ul className="nav-dropdown">
               <li className="dropdown-item">
-                <a href="#features-org" className="dropdown-link" onClick={handleLinkClick}>
-                  <span className="dropdown-title">Organization Dashboard</span>
-                  <span className="dropdown-desc">Centralized multi-property executive view</span>
-                </a>
-              </li>
-              <li className="dropdown-item">
-                <a href="#features-hierarchy" className="dropdown-link" onClick={handleLinkClick}>
-                  <span className="dropdown-title">System Hierarchy & Tenant Hub</span>
-                  <span className="dropdown-desc">Visual organization drill-down tree & RBAC</span>
-                </a>
-              </li>
-              <li className="dropdown-item">
-                <a href="#features-properties" className="dropdown-link" onClick={handleLinkClick}>
-                  <span className="dropdown-title">Properties & Room Admin</span>
-                  <span className="dropdown-desc">Multi-city property capacities & device sync</span>
-                </a>
-              </li>
-              <li className="dropdown-item">
-                <a href="#features-analytics" className="dropdown-link" onClick={handleLinkClick}>
-                  <span className="dropdown-title">Performance & TV Analytics</span>
-                  <span className="dropdown-desc">Occupancy, revenue & OTT streaming reports</span>
-                </a>
-              </li>
-              <li className="dropdown-item">
-                <a href="#features-support" className="dropdown-link" onClick={handleLinkClick}>
-                  <span className="dropdown-title">Support & SLA Escalation</span>
-                  <span className="dropdown-desc">4-tier ticket dispatch (Reception to Super Admin)</span>
+                <a href="#features-frontdesk" className="dropdown-link" onClick={handleLinkClick}>
+                  <span className="dropdown-title">Cloud Front Desk</span>
+                  <span className="dropdown-desc">Centralized reservations & grid management</span>
                 </a>
               </li>
               <li className="dropdown-item">
                 <a href="#features-tvcast" className="dropdown-link" onClick={handleLinkClick}>
-                  <span className="dropdown-title">Smart Guest TV Companion</span>
-                  <span className="dropdown-desc">Zero-password casting & in-room TV portal</span>
+                  <span className="dropdown-title">Smart TV Casting</span>
+                  <span className="dropdown-desc">In-room entertainment integration</span>
+                </a>
+              </li>
+              <li className="dropdown-item">
+                <a href="#features-housekeeping" className="dropdown-link" onClick={handleLinkClick}>
+                  <span className="dropdown-title">Housekeeping Sync</span>
+                  <span className="dropdown-desc">Real-time room status updates</span>
+                </a>
+              </li>
+              <li className="dropdown-item">
+                <a href="#features-pos" className="dropdown-link" onClick={handleLinkClick}>
+                  <span className="dropdown-title">Point of Sale (POS)</span>
+                  <span className="dropdown-desc">F&B, spa and activity billing routing</span>
+                </a>
+              </li>
+              <li className="dropdown-item">
+                <a href="#features-booking" className="dropdown-link" onClick={handleLinkClick}>
+                  <span className="dropdown-title">Booking Engine</span>
+                  <span className="dropdown-desc">Direct commission-free room bookings</span>
                 </a>
               </li>
             </ul>

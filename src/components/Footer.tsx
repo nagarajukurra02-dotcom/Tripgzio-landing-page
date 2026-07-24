@@ -24,12 +24,11 @@ export default function Footer() {
           <div className="footer-column">
             <h4>PMS Features</h4>
             <ul className="footer-links">
-              <li><a href="#features-org" className="footer-link">Organization Dashboard</a></li>
-              <li><a href="#features-hierarchy" className="footer-link">System Hierarchy & Tenant Hub</a></li>
-              <li><a href="#features-properties" className="footer-link">Properties & Room Admin</a></li>
-              <li><a href="#features-analytics" className="footer-link">Performance & TV Analytics</a></li>
-              <li><a href="#features-support" className="footer-link">Customer Support & Escalation</a></li>
-              <li><a href="#features-tvcast" className="footer-link">Smart Guest TV Companion</a></li>
+              <li><a href="#features-frontdesk" className="footer-link">Front Desk Operations</a></li>
+              <li><a href="#features-housekeeping" className="footer-link">Housekeeping Module</a></li>
+              <li><a href="#features-pos" className="footer-link">Point of Sale (POS)</a></li>
+              <li><a href="#features-booking" className="footer-link">Direct Booking Engine</a></li>
+              <li><a href="#features-tvcast" className="footer-link">Smart TV Companion</a></li>
             </ul>
           </div>
 

@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 
-type TabId = 'tabFrontDesk' | 'tabHierarchy' | 'tabProperties' | 'tabAnalytics' | 'tabSupport' | 'tabTVCast';
+type TabId = 'tabFrontDesk' | 'tabTVCast' | 'tabHousekeeping' | 'tabPOS' | 'tabBooking';
 
 interface TabBadge {
   title: string;
@@ -27,125 +27,37 @@ interface TabContent {
 const tabs: TabContent[] = [
     {
       id: 'tabFrontDesk',
-      title: 'Org Dashboard',
-      icon: 'fas fa-chart-pie',
-      heading: 'Multi-Property Organization Dashboard',
-      description: "Monitor all hotel properties from a single executive console. Track room allocations, active connected smart devices, live guest count, pending orders, MTD revenue, and customer feedback across your entire portfolio.",
+      title: 'Front Desk',
+      icon: 'fas fa-desktop',
+      heading: 'Centralized Hotel Front Desk',
+      description: "TripGzio's cloud front desk simplifies daily hotel operations. Instantly check guest availability on a visual room grid, manage walk-in check-ins, record reservations, block out maintenance rooms, and access check-out status from one easy-to-use interface.",
       bullets: [
-        'Multi-property portfolio overview (Hyderabad, Warangal, Andhra)',
-        'Real-time room occupancy & device connectivity metrics',
-        'MTD revenue tracking & pending order alerts',
-        'Unified feedback & guest announcement management'
+        'Drag-and-drop room allocator',
+        'Group reservations & split bills',
+        'Real-time check-in/out console',
+        'Integrated guest profile profiles'
       ],
-      buttonText: 'Explore Org Dashboard',
+      buttonText: 'Start Front Desk Free Trial',
       buttonLink: '#demo-form',
-      image: '/images/pms_org_dashboard.jpg',
-      imageAlt: 'TripGzio Organization Dashboard Display',
-      urlBar: 'dashboard.tripgzio.com/dashboard',
+      image: '/images/pms_tv_combined_dashboard.png',
+      imageAlt: 'TripGzio Front Desk PMS Display',
+      urlBar: 'pms.tripgzio.com/frontdesk',
       badges: [
-        { title: 'Live Portfolio', value: '3 Active Properties', icon: 'fas fa-city', class: 'badge-tl' },
-        { title: 'Room Health', value: '300 Total Rooms Synced', icon: 'fas fa-check-circle', class: 'badge-br' }
-      ]
-    },
-    {
-      id: 'tabHierarchy',
-      title: 'System Hierarchy',
-      icon: 'fas fa-sitemap',
-      heading: 'Organization Hierarchy & Tenant Hub',
-      description: 'Manage enterprise organization structures with visual drill-down hierarchy trees. Assign executive roles, tenant administrators, property managers, and hotel operational staff with strict role-based access control.',
-      bullets: [
-        'Visual directory index & tenant drill-down map',
-        'Role-based access control (RBAC)',
-        'Executive, manager & staff level permissions',
-        'Multi-tenant hotel group governance'
-      ],
-      buttonText: 'Manage System Hierarchy',
-      buttonLink: '#demo-form',
-      image: '/images/pms_system_hierarchy.jpg',
-      imageAlt: 'TripGzio System Hierarchy & Tenant Hub',
-      urlBar: 'dashboard.tripgzio.com/system-hierarchy',
-      badges: [
-        { title: 'Org Hierarchy', value: 'Tenant Drill-down Mode', icon: 'fas fa-sitemap', class: 'badge-tl' },
-        { title: 'Admin Controls', value: 'Role-Based Permissions', icon: 'fas fa-user-shield', class: 'badge-br' }
-      ]
-    },
-    {
-      id: 'tabProperties',
-      title: 'Properties Admin',
-      icon: 'fas fa-building',
-      heading: 'Property & Room Capacity Management',
-      description: 'Add and configure hotel properties across multiple cities. Control subscription plan tiers, room capacity caps, connected TV devices, custom hotel branding, and automated audit logging.',
-      bullets: [
-        'Multi-city hotel management (Hyderabad, Warangal, Andhra)',
-        'Subscription plan & room capacity management',
-        'Device connection & hardware tracking',
-        'System audit logs & custom branding settings'
-      ],
-      buttonText: 'View Property Management',
-      buttonLink: '#demo-form',
-      image: '/images/pms_properties_admin.jpg',
-      imageAlt: 'TripGzio Properties Management View',
-      urlBar: 'dashboard.tripgzio.com/properties',
-      badges: [
-        { title: 'Active Hotels', value: 'Hyderabad, Warangal & Andhra', icon: 'fas fa-building', class: 'badge-tl' },
-        { title: 'Capacities', value: '100 Rooms Per Property', icon: 'fas fa-door-open', class: 'badge-br' }
-      ]
-    },
-    {
-      id: 'tabAnalytics',
-      title: 'Analytics & SLA',
-      icon: 'fas fa-chart-line',
-      heading: 'Performance & TV Streaming Analytics',
-      description: 'Deep dive into property performance metrics. Monitor in-room smart TV usage, OTT app streaming engagement, occupancy trends, revenue analytics, and Operations SLA compliance with instant CSV exports.',
-      bullets: [
-        'Smart TV & OTT streaming engagement reports',
-        'Revenue trend & occupancy rate line graphs',
-        'Operations & SLA response tracking',
-        'Filterable date ranges & 1-click CSV exports'
-      ],
-      buttonText: 'View Performance Analytics',
-      buttonLink: '#demo-form',
-      image: '/images/pms_analytics_performance.jpg',
-      imageAlt: 'TripGzio Analytics and Performance Metrics',
-      urlBar: 'dashboard.tripgzio.com/analytics',
-      badges: [
-        { title: 'TV Analytics', value: 'Live OTT & App Usage', icon: 'fas fa-chart-line', class: 'badge-tl' },
-        { title: 'CSV Exports', value: '1-Click Financial Reports', icon: 'fas fa-file-csv', class: 'badge-br' }
-      ]
-    },
-    {
-      id: 'tabSupport',
-      title: 'Customer Support',
-      icon: 'fas fa-headset',
-      heading: '4-Tier Escalation Chain & Support',
-      description: 'Resolve operational tickets swiftly through a structured 4-tier escalation path: Reception → Property Manager → Organisation Admin → Super Admin. Filter by priority, status, and track SLA response times.',
-      bullets: [
-        '4-Tier Escalation Path (Reception to Super Admin)',
-        'Priority-based support ticket dispatching',
-        'Real-time status tracking (Pending, In Progress, Completed)',
-        'Reopened ticket management & audit history'
-      ],
-      buttonText: 'Access Support Portal',
-      buttonLink: '#demo-form',
-      image: '/images/pms_support_escalation.jpg',
-      imageAlt: 'TripGzio Customer Support Escalation Chain',
-      urlBar: 'dashboard.tripgzio.com/customer-support',
-      badges: [
-        { title: 'Escalation Chain', value: 'Reception → Org → Super Admin', icon: 'fas fa-headset', class: 'badge-tl' },
-        { title: 'SLA Tracking', value: 'Priority Ticket Resolution', icon: 'fas fa-shield-alt', class: 'badge-br' }
+        { title: 'Booking Alert', value: 'Room 102 Checked In', icon: 'fas fa-check-circle', class: 'badge-tl' },
+        { title: 'Room Occupancy', value: '88% Occupied today', icon: 'fas fa-chart-line', class: 'badge-br' }
       ]
     },
     {
       id: 'tabTVCast',
-      title: 'Smart TV Companion',
+      title: 'TripGzio TV',
       icon: 'fas fa-tv',
-      heading: 'In-Room Guest TV & Casting Companion',
-      description: 'Transform in-room televisions into interactive guest hubs. Guests cast content securely from their mobile devices without saving credentials, view room folios, order F&B, and request express check-out.',
+      heading: 'In-Room Guest TV Companion',
+      description: 'Delight guests with a personalized TV welcome screen the second they open their room door. Integrated with our PMS, TripGzio TV lets guests safely cast Netflix or YouTube, order meals, view room charges, and request check-out directly from their bedroom screen.',
       bullets: [
-        'Zero-password guest casting (Netflix/YouTube)',
-        'Interactive room service menu on TV',
-        'Live PMS room bill & order tracking',
-        'Express checkout via TV remote'
+        'Secure casting (No password leak)',
+        'Digital room service menu',
+        'Real-time room folio on screen',
+        'Express checkout from TV remote'
       ],
       buttonText: 'Explore TV Features',
       buttonLink: '#tv-spotlight',
@@ -154,7 +66,73 @@ const tabs: TabContent[] = [
       urlBar: 'tv.tripgzio.com/?room=204',
       badges: [
         { title: 'Active Cast', value: 'Phone -> Room TV', icon: 'fas fa-mobile-alt', class: 'badge-tl' },
-        { title: 'Smart Sync', value: 'Live Folio Connected', icon: 'fas fa-sync-alt', class: 'badge-br' }
+        { title: 'Smart Sync', value: 'Live folio connected', icon: 'fas fa-sync-alt', class: 'badge-br' }
+      ]
+    },
+    {
+      id: 'tabHousekeeping',
+      title: 'Housekeeping',
+      icon: 'fas fa-broom',
+      heading: 'Automated Housekeeping Management',
+      description: 'Streamline room cleaning schedules and staff assignments. When a room is marked clean by your team on their mobile companion app, the PMS and Front Desk grid update instantly, allowing immediate check-in for arriving guests and setting welcome screens active.',
+      bullets: [
+        'Real-time room cleaning status',
+        'Housekeeper assignment & scheduling',
+        'Discrepancy & maintenance reports',
+        'Mobile updates from housekeeper staff'
+      ],
+      buttonText: 'See Housekeeping Console',
+      buttonLink: '#demo-form',
+      image: '/images/housekeeping_dashboard.png',
+      imageAlt: 'TripGzio Housekeeping Operations',
+      urlBar: 'housekeeping.tripgzio.com/schedule',
+      badges: [
+        { title: 'Staff Alert', value: 'Room 304 marked CLEAN', icon: 'fas fa-broom', class: 'badge-tl' },
+        { title: 'Auto Refresh', value: 'Front desk desk synced', icon: 'fas fa-check-circle', class: 'badge-br' }
+      ]
+    },
+    {
+      id: 'tabPOS',
+      title: 'Point of Sale',
+      icon: 'fas fa-utensils',
+      heading: 'Point of Sale (POS) Folio Routing',
+      description: 'Coordinate all revenue-generating outlets across your property. Whether a guest is ordering F&B at the hotel restaurant, booking a session at the spa, or setting up a tour package, post charges instantly and securely straight to their primary room bill folio.',
+      bullets: [
+        'Unlimited POS outlets setup',
+        'Direct guest room folio routing',
+        'Restaurant tables & orders layout',
+        'Detailed sales & tax invoicing'
+      ],
+      buttonText: 'Discover POS Modules',
+      buttonLink: '#demo-form',
+      image: '/images/pos_billing_dashboard.png',
+      imageAlt: 'TripGzio POS integration',
+      urlBar: 'pos.tripgzio.com/billing',
+      badges: [
+        { title: 'Folio Routed', value: 'Restaurant -> Room 302', icon: 'fas fa-receipt', class: 'badge-tl' },
+        { title: 'Revenue Hub', value: '+$1,420 POS Sales', icon: 'fas fa-dollar-sign', class: 'badge-br' }
+      ]
+    },
+    {
+      id: 'tabBooking',
+      title: 'Booking Engine',
+      icon: 'fas fa-globe',
+      heading: 'Direct Web Booking Engine',
+      description: 'Eliminate OTA commissions and drive direct bookings on your website. The Booking Engine updates room availability and rates in real-time, processes credit cards securely, supports multi-currencies, and automatically syncs reservations into the PMS grid.',
+      bullets: [
+        'Real-time inventory & rates sync',
+        'Multi-language & currencies support',
+        'Integrated promo codes engine',
+        'Mobile-optimized booking steps'
+      ],
+      buttonText: 'Integrate Web Engine',
+      buttonLink: '#demo-form',
+      image: '/images/booking_engine_interface.png',
+      imageAlt: 'TripGzio Web Booking Engine',
+      urlBar: 'book.kokotel-hotels.com/search',
+      badges: [
+        { title: 'Direct Booking', value: 'New booking from Web', icon: 'fas fa-globe', class: 'badge-tl' },
+        { title: 'Saving Alert', value: 'Saved $45 OTA fee', icon: 'fas fa-shield-alt', class: 'badge-br' }
       ]
     }
   ];
@@ -170,12 +148,10 @@ export default function FeatureTabs() {
     const hashToIndex: Record<string, number> = {
       '#features': 0,
       '#features-frontdesk': 0,
-      '#features-org': 0,
-      '#features-hierarchy': 1,
-      '#features-properties': 2,
-      '#features-analytics': 3,
-      '#features-support': 4,
-      '#features-tvcast': 5,
+      '#features-tvcast': 1,
+      '#features-housekeeping': 2,
+      '#features-pos': 3,
+      '#features-booking': 4,
     };
 
     const handleHashChange = () => {
@@ -312,6 +288,99 @@ export default function FeatureTabs() {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Enterprise Admin & Multi-Property Management Showcase */}
+        <div className="admin-showcase-section" style={{ marginTop: '5rem', paddingTop: '4rem', borderTop: '1px solid var(--border-light)' }}>
+          <div className="text-center" style={{ marginBottom: '3rem' }}>
+            <div className="hero-tag" style={{ marginBottom: '1rem', display: 'inline-flex' }}>
+              <i className="fas fa-user-shield"></i> ENTERPRISE ADMIN & GOVERNANCE
+            </div>
+            <h2 className="section-title">
+              Complete Multi-Property Admin Platform
+            </h2>
+            <p className="section-subtitle max-w-xl" style={{ marginLeft: 'auto', marginRight: 'auto', marginBottom: 0 }}>
+              Deep operational insights, organization hierarchy trees, multi-city property administration, and a 4-tier escalation support network observed in live TripGzio PMS deployments.
+            </p>
+          </div>
+
+          <div className="admin-showcase-grid">
+            {/* Card 1: Org Dashboard */}
+            <div className="admin-showcase-card">
+              <div className="admin-card-image-wrap">
+                <img src="/images/pms_org_dashboard.jpg" alt="TripGzio Organization Dashboard" className="admin-card-img" />
+                <span className="admin-card-tag"><i className="fas fa-chart-pie"></i> Executive Overview</span>
+              </div>
+              <div className="admin-card-body">
+                <h4>Multi-Property Executive Dashboard</h4>
+                <p>
+                  Track all managed hotels (e.g., Hyderabad, Warangal, Andhra) from a single view. Monitor total room capacity (300+ rooms), connected devices, active in-house guests, pending orders, MTD revenue, and guest feedback metrics in real-time.
+                </p>
+                <ul className="admin-card-list">
+                  <li><i className="fas fa-check-circle"></i> Live multi-city property KPI cards</li>
+                  <li><i className="fas fa-check-circle"></i> MTD revenue ledger & pending order alerts</li>
+                  <li><i className="fas fa-check-circle"></i> System-wide announcements broadcasting</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Card 2: System Hierarchy */}
+            <div className="admin-showcase-card">
+              <div className="admin-card-image-wrap">
+                <img src="/images/pms_system_hierarchy.jpg" alt="TripGzio System Hierarchy & Tenant Hub" className="admin-card-img" />
+                <span className="admin-card-tag"><i className="fas fa-sitemap"></i> Tenant Hub</span>
+              </div>
+              <div className="admin-card-body">
+                <h4>Tenant Hub & Visual Hierarchy Tree</h4>
+                <p>
+                  Govern complex hotel group structures using an interactive visual directory tree. Drill down into Organization Admins, Tenant Executives, Hotel Managers, and operational staff with strict role-based access control (RBAC).
+                </p>
+                <ul className="admin-card-list">
+                  <li><i className="fas fa-check-circle"></i> Directory index filter & organization drill-down</li>
+                  <li><i className="fas fa-check-circle"></i> Role-Based Access Control (RBAC) permissions</li>
+                  <li><i className="fas fa-check-circle"></i> Manager & staff count tracking per property</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Card 3: Performance Analytics */}
+            <div className="admin-showcase-card">
+              <div className="admin-card-image-wrap">
+                <img src="/images/pms_analytics_performance.jpg" alt="TripGzio Performance & TV Analytics" className="admin-card-img" />
+                <span className="admin-card-tag"><i className="fas fa-chart-line"></i> Performance & OTT</span>
+              </div>
+              <div className="admin-card-body">
+                <h4>Analytics & 1-Click CSV Financial Exports</h4>
+                <p>
+                  Comprehensive analytics modules covering Overview, TV Usage, OTT streaming (Netflix, YouTube), Revenue trends, Occupancy rates (%), and Operations SLA response times with instant CSV data exports.
+                </p>
+                <ul className="admin-card-list">
+                  <li><i className="fas fa-check-circle"></i> In-room TV & OTT app engagement reports</li>
+                  <li><i className="fas fa-check-circle"></i> Revenue trend & occupancy rate line graphs</li>
+                  <li><i className="fas fa-check-circle"></i> Date range filterable 1-click CSV downloads</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Card 4: 4-Tier Support Escalation */}
+            <div className="admin-showcase-card">
+              <div className="admin-card-image-wrap">
+                <img src="/images/pms_support_escalation.jpg" alt="TripGzio Customer Support Escalation Chain" className="admin-card-img" />
+                <span className="admin-card-tag"><i className="fas fa-headset"></i> 4-Tier Support</span>
+              </div>
+              <div className="admin-card-body">
+                <h4>4-Tier Support Escalation Chain</h4>
+                <p>
+                  Ensure zero downtime with a structured 4-level support escalation path: <strong>Reception → Property → Organisation → Super Admin</strong>. Track ticket statuses (Pending, In Progress, Completed, Reopened) with priority dispatching.
+                </p>
+                <ul className="admin-card-list">
+                  <li><i className="fas fa-check-circle"></i> Structured 4-tier escalation path</li>
+                  <li><i className="fas fa-check-circle"></i> Real-time ticket status & priority filters</li>
+                  <li><i className="fas fa-check-circle"></i> Reopened ticket tracking & SLA audit logs</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>

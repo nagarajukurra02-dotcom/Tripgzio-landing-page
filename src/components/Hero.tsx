@@ -38,8 +38,8 @@ export default function Hero() {
           <div className="hero-visuals">
             <div className="mockup-container">
               <img 
-                src="/images/pms_org_dashboard.jpg" 
-                alt="TripGzio Cloud PMS Organization Dashboard" 
+                src="/images/pms_tv_combined_dashboard.png" 
+                alt="TripGzio Cloud PMS & Smart TV Integration Mockup" 
                 className="mockup-image" 
                 id="heroMockupImg" 
               />
