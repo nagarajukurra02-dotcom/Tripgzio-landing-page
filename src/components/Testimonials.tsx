@@ -16,26 +16,26 @@ export default function Testimonials() {
   const testimonials: Testimonial[] = [
     {
       id: 1,
-      title: '"TripGzio system has breadth and depth"',
-      quote: '"All the PMSs we tried proved to be too difficult to learn and master! Finding TripGzio one afternoon, I realized we were onto something. The system offers many smart features which a small property needs, and the room TV casting is a hit with guests."',
-      author: 'Angelo Tselentis',
-      role: 'Owner, Faros Suites (Greece)',
+      title: '"TripGzio transformed our front desk and in-room guest experience"',
+      quote: '"We evaluated multiple legacy PMS products, but they were overly complex and lacked modern guest features. Discovering TripGzio gave us a seamless cloud front desk and in-room smart TV casting that our guests praise in every review."',
+      author: 'Marcus Sterling',
+      role: 'General Manager, Aetheria Boutique Suites (Greece)',
       rating: 5
     },
     {
       id: 2,
-      title: '"Switched from freeware legacy system to TripGzio"',
-      quote: '"We wanted to move on to a cloud-based, simple, and agile solution with round-the-clock support. The PMS has helped us get easy access to our business data anytime, from anywhere, and the guest self-checkout from screens cut desk lines by 40%."',
-      author: 'Amin Jamal',
-      role: 'Owner, Regency Grand Suites (Philippines)',
+      title: '"Replaced our legacy software with an agile cloud solution"',
+      quote: '"We wanted a fast, cloud-native platform with 24/7 priority support. TripGzio gives us real-time access to operational data from anywhere, while express TV self-checkout reduced front desk queues by over 40% during morning checkouts."',
+      author: 'David Vance',
+      role: 'Managing Director, Solaria Luxury Hotel (Singapore)',
       rating: 5
     },
     {
       id: 3,
-      title: '"Remote management and casting works beautifully"',
-      quote: '"I live in Argentina and the hotel is located in Brazil. Now, I can access the system using TripGzio\'s Mobile Companion App from anywhere. Housekeeping syncs with room TV systems immediately. Truly state-of-the-art!"',
-      author: 'Eduardo Rodriguez',
-      role: 'Director, La Alhambra Apart Hotel (Brazil)',
+      title: '"Effortless remote multi-property oversight and smart TV sync"',
+      quote: '"Managing properties across borders is effortless with the TripGzio Mobile Companion App. Room cleaning updates and smart TV welcome screens synchronize instantly. It has elevated our entire resort hospitality benchmark."',
+      author: 'Carlos Mendoza',
+      role: 'Operations Director, Palacio Real Resort (Brazil)',
       rating: 5
     }
   ];
@@ -71,9 +71,9 @@ export default function Testimonials() {
       id="testimonials"
     >
       <div className="container text-center">
-        <h2 className="section-title">Hear from Our Happy Customers</h2>
+        <h2 className="section-title">Trusted by Leading Hoteliers & Resort Managers</h2>
         <p className="section-subtitle max-w-xl">
-          Boutique hotels, luxury resorts, and apartments trust TripGzio to coordinate check-ins and power guest entertainment.
+          Discover how hospitality leaders use TripGzio to streamline front desk operations and deliver exceptional guest experiences.
         </p>
 
         <div 

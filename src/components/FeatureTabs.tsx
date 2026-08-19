@@ -29,43 +29,43 @@ const tabs: TabContent[] = [
       id: 'tabFrontDesk',
       title: 'Front Desk',
       icon: 'fas fa-desktop',
-      heading: 'Centralized Hotel Front Desk',
-      description: "TripGzio's cloud front desk simplifies daily hotel operations. Instantly check guest availability on a visual room grid, manage walk-in check-ins, record reservations, block out maintenance rooms, and access check-out status from one easy-to-use interface.",
+      heading: 'Smart Reservation Grid & Front Desk Hub',
+      description: "TripGzio's cloud front desk simplifies daily hotel management. Instantly monitor room availability on an intuitive interactive grid, process frictionless guest check-ins, record reservations, manage room blocks, and track real-time folios from one unified interface.",
       bullets: [
-        'Drag-and-drop room allocator',
-        'Group reservations & split bills',
-        'Real-time check-in/out console',
-        'Integrated guest profile profiles'
+        'Visual room matrix & quick check-in workflow',
+        'Group reservation management & split billing',
+        'Instant guest check-in & checkout tracking',
+        'Unified guest profile & loyalty history'
       ],
-      buttonText: 'Start Front Desk Free Trial',
+      buttonText: 'Start Front Desk Trial',
       buttonLink: '#demo-form',
       image: '/images/pms_tv_combined_dashboard.png',
       imageAlt: 'TripGzio Front Desk PMS Display',
       urlBar: 'pms.tripgzio.com/frontdesk',
       badges: [
-        { title: 'Booking Alert', value: 'Room 102 Checked In', icon: 'fas fa-check-circle', class: 'badge-tl' },
-        { title: 'Room Occupancy', value: '88% Occupied today', icon: 'fas fa-chart-line', class: 'badge-br' }
+        { title: 'Front Desk Sync', value: 'Room 102 Checked In', icon: 'fas fa-check-circle', class: 'badge-tl' },
+        { title: 'Occupancy Rate', value: '88% Occupied today', icon: 'fas fa-chart-line', class: 'badge-br' }
       ]
     },
     {
       id: 'tabTVCast',
       title: 'TripGzio TV',
       icon: 'fas fa-tv',
-      heading: 'In-Room Guest TV Companion',
-      description: 'Delight guests with a personalized TV welcome screen the second they open their room door. Integrated with our PMS, TripGzio TV lets guests safely cast Netflix or YouTube, order meals, view room charges, and request check-out directly from their bedroom screen.',
+      heading: 'In-Room Smart Media Companion',
+      description: 'Surprise guests with a personalized TV welcome screen the moment they enter their room. Fully synchronized with our PMS, TripGzio TV enables guests to cast personal media streams, order dining, review room charges, and request express checkout right from their screen.',
       bullets: [
-        'Secure casting (No password leak)',
-        'Digital room service menu',
-        'Real-time room folio on screen',
-        'Express checkout from TV remote'
+        'Secure guest casting (Zero password leaks)',
+        'Interactive in-room dining menu',
+        'Live room folio inspection',
+        'Express remote checkout & email receipt'
       ],
-      buttonText: 'Explore TV Features',
+      buttonText: 'Explore In-Room TV Tech',
       buttonLink: '#tv-spotlight',
       image: '/images/guest_room_tv_cast.png',
       imageAlt: 'TripGzio TV Room Setup',
       urlBar: 'tv.tripgzio.com/?room=204',
       badges: [
-        { title: 'Active Cast', value: 'Phone -> Room TV', icon: 'fas fa-mobile-alt', class: 'badge-tl' },
+        { title: 'Media Stream', value: 'Phone -> Room TV', icon: 'fas fa-mobile-alt', class: 'badge-tl' },
         { title: 'Smart Sync', value: 'Live folio connected', icon: 'fas fa-sync-alt', class: 'badge-br' }
       ]
     },
@@ -73,35 +73,35 @@ const tabs: TabContent[] = [
       id: 'tabHousekeeping',
       title: 'Housekeeping',
       icon: 'fas fa-broom',
-      heading: 'Automated Housekeeping Management',
-      description: 'Streamline room cleaning schedules and staff assignments. When a room is marked clean by your team on their mobile companion app, the PMS and Front Desk grid update instantly, allowing immediate check-in for arriving guests and setting welcome screens active.',
+      heading: 'Real-Time Housekeeping & Mobile Task Sync',
+      description: 'Accelerate room turnaround times and eliminate communication bottlenecks. Instant mobile updates for room attendants automatically notify front desk staff when rooms are spotless and ready for arriving guests.',
       bullets: [
-        'Real-time room cleaning status',
-        'Housekeeper assignment & scheduling',
-        'Discrepancy & maintenance reports',
-        'Mobile updates from housekeeper staff'
+        'Live room cleaning & inspection status',
+        'Staff task assignment & priority queues',
+        'Maintenance issue tracking & alerts',
+        'Instant mobile sync for floor staff'
       ],
-      buttonText: 'See Housekeeping Console',
+      buttonText: 'View Housekeeping App',
       buttonLink: '#demo-form',
       image: '/images/housekeeping_dashboard.png',
       imageAlt: 'TripGzio Housekeeping Operations',
       urlBar: 'housekeeping.tripgzio.com/schedule',
       badges: [
-        { title: 'Staff Alert', value: 'Room 304 marked CLEAN', icon: 'fas fa-broom', class: 'badge-tl' },
-        { title: 'Auto Refresh', value: 'Front desk desk synced', icon: 'fas fa-check-circle', class: 'badge-br' }
+        { title: 'Room Status', value: 'Room 304 marked CLEAN', icon: 'fas fa-broom', class: 'badge-tl' },
+        { title: 'Auto Sync', value: 'Front desk updated', icon: 'fas fa-check-circle', class: 'badge-br' }
       ]
     },
     {
       id: 'tabPOS',
       title: 'Point of Sale',
       icon: 'fas fa-utensils',
-      heading: 'Point of Sale (POS) Folio Routing',
-      description: 'Coordinate all revenue-generating outlets across your property. Whether a guest is ordering F&B at the hotel restaurant, booking a session at the spa, or setting up a tour package, post charges instantly and securely straight to their primary room bill folio.',
+      heading: 'Multi-Outlet POS & Room Folio Billing',
+      description: 'Seamlessly post dining, spa, and amenity charges directly to guest room folios with automated tax breakdown and multi-terminal sync across all hotel revenue outlets.',
       bullets: [
-        'Unlimited POS outlets setup',
-        'Direct guest room folio routing',
-        'Restaurant tables & orders layout',
-        'Detailed sales & tax invoicing'
+        'Multi-outlet POS setup & management',
+        'Direct guest folio charge posting',
+        'Restaurant table mapping & KDS integration',
+        'Automated tax breakdown & guest receipts'
       ],
       buttonText: 'Discover POS Modules',
       buttonLink: '#demo-form',
@@ -109,30 +109,30 @@ const tabs: TabContent[] = [
       imageAlt: 'TripGzio POS integration',
       urlBar: 'pos.tripgzio.com/billing',
       badges: [
-        { title: 'Folio Routed', value: 'Restaurant -> Room 302', icon: 'fas fa-receipt', class: 'badge-tl' },
-        { title: 'Revenue Hub', value: '+$1,420 POS Sales', icon: 'fas fa-dollar-sign', class: 'badge-br' }
+        { title: 'Folio Posted', value: 'Restaurant -> Room 302', icon: 'fas fa-receipt', class: 'badge-tl' },
+        { title: 'Daily Revenue', value: '+$1,420 POS Sales', icon: 'fas fa-dollar-sign', class: 'badge-br' }
       ]
     },
     {
       id: 'tabBooking',
       title: 'Booking Engine',
       icon: 'fas fa-globe',
-      heading: 'Direct Web Booking Engine',
-      description: 'Eliminate OTA commissions and drive direct bookings on your website. The Booking Engine updates room availability and rates in real-time, processes credit cards securely, supports multi-currencies, and automatically syncs reservations into the PMS grid.',
+      heading: 'Commission-Free Direct Booking Engine',
+      description: 'Capture maximum profit margin with zero commission fees, instant rate sync, and frictionless guest booking flows directly on your official website.',
       bullets: [
-        'Real-time inventory & rates sync',
-        'Multi-language & currencies support',
-        'Integrated promo codes engine',
-        'Mobile-optimized booking steps'
+        'Instant rate & inventory synchronization',
+        'Multi-language & global currency checkout',
+        'Dynamic promo codes & packages engine',
+        'Mobile-optimized direct booking conversion'
       ],
-      buttonText: 'Integrate Web Engine',
+      buttonText: 'Integrate Booking Engine',
       buttonLink: '#demo-form',
       image: '/images/booking_engine_interface.png',
       imageAlt: 'TripGzio Web Booking Engine',
-      urlBar: 'book.kokotel-hotels.com/search',
+      urlBar: 'book.tripgzio.com/search',
       badges: [
-        { title: 'Direct Booking', value: 'New booking from Web', icon: 'fas fa-globe', class: 'badge-tl' },
-        { title: 'Saving Alert', value: 'Saved $45 OTA fee', icon: 'fas fa-shield-alt', class: 'badge-br' }
+        { title: 'Direct Booking', value: 'New booking via Web Engine', icon: 'fas fa-globe', class: 'badge-tl' },
+        { title: 'Zero Commission', value: 'Saved $45 OTA fee', icon: 'fas fa-shield-alt', class: 'badge-br' }
       ]
     }
   ];
@@ -206,10 +206,10 @@ export default function FeatureTabs() {
         {/* Section Heading */}
         <div className="text-center" style={{ marginBottom: '2.5rem' }}>
           <h2 className="section-title" id="featuresSectionTitle">
-            All-in-One Hotel PMS Features
+            Complete Hospitality Operations & Guest Engagement Engine
           </h2>
           <p className="section-subtitle max-w-xl" style={{ marginLeft: 'auto', marginRight: 'auto', marginBottom: 0 }}>
-            A user-friendly, cloud-based platform that simplifies hotel management—from front desk check-ins to housekeeping task updates, integrated POS billing, and real-time smart TV casting.
+            Empower your front desk, housekeeping staff, restaurant outlets, and in-room guests with real-time cloud synchronization.
           </p>
         </div>
 
@@ -310,7 +310,7 @@ export default function FeatureTabs() {
             {/* Card 1: Org Dashboard */}
             <div className="admin-showcase-card">
               <div className="admin-card-image-wrap">
-                <img src="/images/pms_org_dashboard.jpg" alt="TripGzio Organization Dashboard" className="admin-card-img" />
+                <img src="/images/pms_org_dashboard.png" alt="TripGzio Organization Dashboard" className="admin-card-img" />
                 <span className="admin-card-tag"><i className="fas fa-chart-pie"></i> Executive Overview</span>
               </div>
               <div className="admin-card-body">
@@ -329,7 +329,7 @@ export default function FeatureTabs() {
             {/* Card 2: System Hierarchy */}
             <div className="admin-showcase-card">
               <div className="admin-card-image-wrap">
-                <img src="/images/pms_system_hierarchy.jpg" alt="TripGzio System Hierarchy & Tenant Hub" className="admin-card-img" />
+                <img src="/images/pms_system_hierarchy.png" alt="TripGzio System Hierarchy & Tenant Hub" className="admin-card-img" />
                 <span className="admin-card-tag"><i className="fas fa-sitemap"></i> Tenant Hub</span>
               </div>
               <div className="admin-card-body">
@@ -348,7 +348,7 @@ export default function FeatureTabs() {
             {/* Card 3: Performance Analytics */}
             <div className="admin-showcase-card">
               <div className="admin-card-image-wrap">
-                <img src="/images/pms_analytics_performance.jpg" alt="TripGzio Performance & TV Analytics" className="admin-card-img" />
+                <img src="/images/pms_analytics_performance.png" alt="TripGzio Performance & TV Analytics" className="admin-card-img" />
                 <span className="admin-card-tag"><i className="fas fa-chart-line"></i> Performance & OTT</span>
               </div>
               <div className="admin-card-body">
@@ -367,7 +367,7 @@ export default function FeatureTabs() {
             {/* Card 4: 4-Tier Support Escalation */}
             <div className="admin-showcase-card">
               <div className="admin-card-image-wrap">
-                <img src="/images/pms_support_escalation.jpg" alt="TripGzio Customer Support Escalation Chain" className="admin-card-img" />
+                <img src="/images/pms_support_escalation.png" alt="TripGzio Customer Support Escalation Chain" className="admin-card-img" />
                 <span className="admin-card-tag"><i className="fas fa-headset"></i> 4-Tier Support</span>
               </div>
               <div className="admin-card-body">

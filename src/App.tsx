@@ -23,10 +23,10 @@ export default function App() {
       {showPromo && (
         <div className="alert-banner" id="promoBanner">
           <span>
-            🚀 <strong>Introducing TripGzio TV:</strong> The first PMS with direct smart-TV casting and guest portal integration!
+            🚀 <strong>Introducing TripGzio TV Ecosystem:</strong> Elevate in-room guest streaming & dynamic digital guest check-ins!
           </span>
           <a href="#tv-spotlight">
-            Learn More <i className="fas fa-arrow-right"></i>
+            Explore Ecosystem <i className="fas fa-arrow-right"></i>
           </a>
           <button 
             onClick={() => setShowPromo(false)} 
@@ -59,13 +59,13 @@ export default function App() {
       {/* Trusted Logos Section */}
       <section className="logos-section text-center" id="logosSection">
         <div className="container">
-          <div className="logos-title">Globally Trusted Property Management & Entertainment</div>
+          <div className="logos-title">Powering Forward-Thinking Hotels & Boutique Resorts Worldwide</div>
           <div className="logos-slider">
-            <div className="logo-item"><i className="fas fa-umbrella-beach"></i> Kokotel Hotels</div>
-            <div className="logo-item"><i className="fas fa-hotel"></i> Faros Suites</div>
-            <div className="logo-item"><i className="fas fa-mountain-city"></i> Fountain Inn</div>
-            <div className="logo-item"><i className="fas fa-city"></i> Regency Grand</div>
-            <div className="logo-item"><i className="fas fa-spa"></i> La Alhambra Hotel</div>
+            <div className="logo-item"><i className="fas fa-umbrella-beach"></i> Aetheria Suites</div>
+            <div className="logo-item"><i className="fas fa-hotel"></i> Lumina Grand Hotel</div>
+            <div className="logo-item"><i className="fas fa-mountain-city"></i> Silverstone Lodge</div>
+            <div className="logo-item"><i className="fas fa-city"></i> Solaria Resort</div>
+            <div className="logo-item"><i className="fas fa-spa"></i> Palacio Real Hotel</div>
           </div>
         </div>
       </section>
@@ -80,21 +80,21 @@ export default function App() {
             <div className="tv-banner-grid">
               {/* Left: content details */}
               <div className="tv-banner-content">
-                <div className="tv-content-tag">The Smart TV Revolution</div>
-                <h2>Smart Room Entertainment Sync via <span>tv.tripgzio.com</span></h2>
+                <div className="tv-content-tag">In-Room Entertainment Hub</div>
+                <h2>Smart Room Media Sync via <span>tv.tripgzio.com</span></h2>
                 <p>
-                  Provide a boutique room experience that bridges the gap between desk management and in-room comfort.
+                  Elevate guest stays by connecting front desk operations with effortless in-room smart entertainment.
                 </p>
                 <p style={{ fontSize: '0.95rem', marginTop: '-1rem' }}>
-                  When guests access the check-in redirect URL <strong>https://tripgzio.com/login?redirect=https://tv.tripgzio.com</strong>, they activate the Smart Room Companion. The in-room TV logs them in securely using a dynamic QR code, allowing them to:
+                  When guests access the check-in portal <strong>https://tripgzio.com/login?redirect=https://tv.tripgzio.com</strong>, their in-room television presents a dynamic welcome screen powered by dynamic QR code authentication:
                 </p>
                 <div className="tv-bullets-col">
-                  <div className="tv-bullet-item"><i className="fas fa-qrcode"></i> Personal Devices Casting (Netflix, YouTube, Spotify)</div>
-                  <div className="tv-bullet-item"><i className="fas fa-concierge-bell"></i> Request Room Service, Towels, or Valet from TV</div>
-                  <div className="tv-bullet-item"><i className="fas fa-receipt"></i> Inspect Live Folio room charges and POS receipts</div>
-                  <div className="tv-bullet-item"><i className="fas fa-sign-out-alt"></i> Complete Instant Self-Checkout & get email bill</div>
+                  <div className="tv-bullet-item"><i className="fas fa-qrcode"></i> Seamless Personal Device Casting (Netflix, YouTube, Spotify)</div>
+                  <div className="tv-bullet-item"><i className="fas fa-concierge-bell"></i> Instant In-Room Service, Amenities & Valet Requests</div>
+                  <div className="tv-bullet-item"><i className="fas fa-receipt"></i> Real-Time Folio Inspection & POS Itemization</div>
+                  <div className="tv-bullet-item"><i className="fas fa-sign-out-alt"></i> One-Touch Express Self-Checkout & Digital Receipt</div>
                 </div>
-                <a href="#demo-form" className="btn btn-accent">Start Smart TV Free Trial</a>
+                <a href="#demo-form" className="btn btn-accent">Start TV Integration Trial</a>
               </div>
               
               {/* Right: TV Graphic */}
@@ -111,55 +111,55 @@ export default function App() {
         </div>
       </section>
 
-      {/* Secondary Features Grid ("Our Best Features") */}
+      {/* Secondary Features Grid ("Engineered for Operational Excellence & Revenue Growth") */}
       <section className="section section-light" id="best-features">
         <div className="container text-center">
-          <h2 className="section-title">Designed to Maximize Operations & Revenue</h2>
+          <h2 className="section-title">Engineered for Operational Excellence & Revenue Growth</h2>
           <p className="section-subtitle max-w-xl">
-            Experience an easier way to control your properties with advanced cloud features designed to cut overhead and delight visitors.
+            Streamline property workflows, reduce overhead costs, and deliver unforgettable stay experiences.
           </p>
           
           <div className="features-grid" id="featuresGridContainer">
             {/* Card 1 */}
             <div className="feat-card" id="featCard1">
               <div className="feat-icon-wrapper"><i className="fas fa-network-wired"></i></div>
-              <h3>Multi-Property Hub</h3>
-              <p>Oversee multiple locations, franchises, or boutique hostels under one unified admin panel with consolidated reporting.</p>
+              <h3>Portfolio Command Center</h3>
+              <p>Oversee multiple hotels, boutique resorts, and guest houses from a single master organization dashboard with consolidated reporting.</p>
             </div>
 
             {/* Card 2 */}
             <div className="feat-card" id="featCard2">
               <div className="feat-icon-wrapper"><i className="fas fa-random"></i></div>
-              <h3>Distribution Channel Sync</h3>
-              <p>Instantly synchronize rates and room allotments across Booking.com, Expedia, and Airbnb to prevent double bookings.</p>
+              <h3>Omnichannel Rate & Inventory Sync</h3>
+              <p>Automatically adjust rates and availability across OTAs in real-time to eliminate overbooking risks and rate parity issues.</p>
             </div>
 
             {/* Card 3 */}
             <div className="feat-card" id="featCard3">
               <div className="feat-icon-wrapper"><i className="fas fa-chart-line"></i></div>
-              <h3>Real-Time Analytics</h3>
-              <p>Track ADR, RevPAR, and occupancy rates metrics on an interactive graphs dashboard to maximize nightly revenue yields.</p>
+              <h3>AI Revenue & Yield Intelligence</h3>
+              <p>Gain actionable insights into RevPAR, ADR, and occupancy trends to optimize nightly room rates and maximize profit margins.</p>
             </div>
 
             {/* Card 4 */}
             <div className="feat-card" id="featCard4">
               <div className="feat-icon-wrapper"><i className="fas fa-file-invoice-dollar"></i></div>
-              <h3>Automated Invoicing</h3>
-              <p>Generate digital tax invoices, calculate commission fees, and split billing folios dynamically for business and leisure guests.</p>
+              <h3>Dynamic Tax & Folio Billing</h3>
+              <p>Automate tax invoices, split billing among corporate guests, and streamline checkout payment processing effortlessly.</p>
             </div>
 
             {/* Card 5 */}
             <div className="feat-card" id="featCard5">
               <div className="feat-icon-wrapper"><i className="fas fa-tv"></i></div>
-              <h3>Smart Folio TV Sync</h3>
-              <p>Let guests review checkout bills directly on their room screen, with POS itemizations updated instantly in real-time.</p>
+              <h3>In-Room TV Folio Inspection</h3>
+              <p>Allow guests to view real-time folio receipts on their room TV before initiating express self-checkout with instant digital delivery.</p>
             </div>
 
             {/* Card 6 */}
             <div className="feat-card" id="featCard6">
               <div className="feat-icon-wrapper"><i className="fas fa-headset"></i></div>
-              <h3>24/7 Operations Support</h3>
-              <p>Access round-the-clock live chat, online phone consultations, and responsive email troubleshooting from our PMS specialists.</p>
+              <h3>24/7 Priority Hospitality Care</h3>
+              <p>Dedicated support specialists available around the clock via live chat, phone, and remote assistance to keep your hotel running 24/7.</p>
             </div>
           </div>
         </div>

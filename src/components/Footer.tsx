@@ -9,7 +9,7 @@ export default function Footer() {
               <img src="/images/PMS.svg" alt="TripGzio" className="brand-logo-img" />
             </a>
             <p className="footer-desc">
-              A state-of-the-art Property Management System and room TV Casting companion designed to elevate reservations, housekeeping status sync, and guest lodging luxury.
+              Next-generation Cloud PMS & In-Room Entertainment ecosystem built to automate hotel operations, boost RevPAR, and deliver unforgettable guest stays.
             </p>
             <div className="footer-socials">
               <a href="#" className="social-link" aria-label="Facebook"><i className="fab fa-facebook-f"></i></a>

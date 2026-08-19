@@ -12,23 +12,23 @@ export default function FAQ() {
   const faqs: FaqItem[] = [
     {
       id: 1,
-      question: 'What is TripGzio?',
-      answer: 'TripGzio is an all-in-one cloud Property Management System (PMS) designed for modern hotels, boutique resorts, and guest houses. It integrates front desk operations, housekeeping, POS, direct booking engine channels, and direct guest Smart TV casting services from a single console.'
+      question: 'What is TripGzio Smart Hospitality OS?',
+      answer: 'TripGzio is an all-in-one cloud Property Management System (PMS) designed for modern hotels, boutique resorts, and guest houses. It unifies front desk reservation grids, mobile housekeeping task sync, POS folio billing, direct booking channels, and interactive guest Smart TV casting into one central cloud console.'
     },
     {
       id: 2,
       question: 'How does the Smart TV casting integration work?',
-      answer: 'Upon guest check-in, the Front Desk registers their name and reservation. The in-room TV interface (running from tv.tripgzio.com) automatically generates a localized welcome slide containing a secure QR code. When the guest scans the code, they log in via their phone and cast content directly without entering accounts on the television.'
+      answer: 'Upon guest check-in, the Front Desk registers their reservation. The in-room TV interface (running from tv.tripgzio.com) automatically renders a personalized welcome slide with a dynamic QR code. When guests scan the QR code on their smartphone, they authenticate securely and cast personal media streams (Netflix, YouTube, Spotify) without ever exposing passwords on the television.'
     },
     {
       id: 3,
-      question: 'Does TripGzio require specific hardware inside hotel rooms?',
-      answer: 'No specific custom hardware is needed. TripGzio TV runs on standard hospitality-grade smart TVs (LG webOS, Samsung Tizen, Android TV, or standard televisions equipped with a Chromecast/Apple TV receiver). We interface directly over the cloud.'
+      question: 'Does TripGzio require specialized hardware inside guest rooms?',
+      answer: 'No proprietary hardware is required. TripGzio TV functions smoothly on standard hospitality-grade smart TVs (LG webOS, Samsung Tizen, Android TV, or standard televisions equipped with Chromecast/Apple TV media receivers). Our architecture communicates directly over secure cloud APIs.'
     },
     {
       id: 4,
-      question: 'How much does TripGzio cost?',
-      answer: 'We offer flexible subscription plans scaling with your room count. Basic PMS starts at $3 per room per month. Complete PMS + TV Casting suites start at $5 per room per month, with no hidden fees, no lock-in contracts, and a 14-day free trial.'
+      question: 'What are the pricing & deployment terms for TripGzio?',
+      answer: 'We offer transparent, scalable subscription tiers based on your property room count. Standard Cloud PMS modules start at $3 per room per month. Complete PMS + In-Room TV Casting suites start at $5 per room per month, with zero setup fees, no lock-in contracts, and a full 14-day free trial.'
     }
   ];
 
@@ -41,7 +41,7 @@ export default function FAQ() {
       <div className="container">
         <h2 className="section-title text-center" id="faqTitle">Frequently Asked Questions</h2>
         <p className="section-subtitle text-center max-w-xl">
-          Have questions about getting started? Here are answers to common questions about our PMS and tv.tripgzio.com setup.
+          Find clear answers regarding our cloud PMS features, smart TV casting integration, and deployment process.
         </p>
         
         <div className="faq-grid" id="faqGridContainer">
