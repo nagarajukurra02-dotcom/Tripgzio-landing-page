@@ -62,17 +62,10 @@ export default function FAQ() {
                   {faq.question}
                   <i className={`fas fa-chevron-down ${isOpen ? 'rotate' : ''}`} style={{ transition: 'transform 0.3s' }}></i>
                 </button>
-                <div 
-                  className="faq-body"
-                  style={{
-                    maxHeight: isOpen ? '250px' : '0px',
-                    opacity: isOpen ? 1 : 0,
-                    overflow: 'hidden',
-                    transition: 'max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease-in-out',
-                    padding: isOpen ? '1rem 0' : '0'
-                  }}
-                >
-                  <p>{faq.answer}</p>
+                <div className="faq-body" aria-hidden={!isOpen}>
+                  <div className="faq-body-inner">
+                    <p>{faq.answer}</p>
+                  </div>
                 </div>
               </div>
             );

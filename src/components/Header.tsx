@@ -1,6 +1,12 @@
 import { useState, useEffect } from 'react';
+import { ENV } from '../config/env';
 
-export default function Header() {
+interface HeaderProps {
+  currentPage?: 'home' | 'about';
+  onNavigate?: (page: 'home' | 'about') => void;
+}
+
+export default function Header({ currentPage = 'home', onNavigate }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileActive, setIsMobileActive] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -10,7 +16,7 @@ export default function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -27,7 +33,7 @@ export default function Header() {
 
     updateBannerHeight();
 
-    window.addEventListener('resize', updateBannerHeight);
+    window.addEventListener('resize', updateBannerHeight, { passive: true });
 
     const observer = new MutationObserver(updateBannerHeight);
     observer.observe(document.body, { childList: true, subtree: true });
@@ -42,9 +48,12 @@ export default function Header() {
     setIsMobileActive(!isMobileActive);
   };
 
-  const handleLinkClick = () => {
+  const handleLinkClick = (targetPage: 'home' | 'about' = 'home') => {
     setIsMobileActive(false);
     setActiveDropdown(null);
+    if (onNavigate) {
+      onNavigate(targetPage);
+    }
   };
 
   const toggleDropdown = (menuName: string, e: React.MouseEvent) => {
@@ -69,7 +78,17 @@ export default function Header() {
     >
       <div className="nav-container">
         {/* Brand Logo */}
-        <a href="#" className="brand" id="brandLogo" onClick={handleLinkClick}>
+        <a 
+          href="#" 
+          className="brand" 
+          id="brandLogo" 
+          onClick={(e) => {
+            e.preventDefault();
+            handleLinkClick('home');
+            window.location.hash = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        >
           <img src="/images/PMS.svg" alt="TripGzio" className="brand-logo-img" />
         </a>
 
@@ -79,37 +98,43 @@ export default function Header() {
             <a 
               href="#features" 
               className="nav-link"
-              onClick={(e) => toggleDropdown('features', e)}
+              onClick={(e) => {
+                if (currentPage === 'about') {
+                  handleLinkClick('home');
+                } else {
+                  toggleDropdown('features', e);
+                }
+              }}
             >
               Product Features <i className="fas fa-chevron-down"></i>
             </a>
             <ul className="nav-dropdown">
               <li className="dropdown-item">
-                <a href="#features-frontdesk" className="dropdown-link" onClick={handleLinkClick}>
+                <a href="#features-frontdesk" className="dropdown-link" onClick={() => handleLinkClick('home')}>
                   <span className="dropdown-title">Cloud Front Desk</span>
                   <span className="dropdown-desc">Centralized reservations & grid management</span>
                 </a>
               </li>
               <li className="dropdown-item">
-                <a href="#features-tvcast" className="dropdown-link" onClick={handleLinkClick}>
-                  <span className="dropdown-title">Smart TV Casting</span>
-                  <span className="dropdown-desc">In-room entertainment integration</span>
+                <a href={ENV.TV_APP_URL} target="_blank" rel="noopener noreferrer" className="dropdown-link" onClick={() => handleLinkClick('home')}>
+                  <span className="dropdown-title">Smart TV App <i className="fas fa-external-link-alt" style={{ fontSize: '0.72rem', marginLeft: '4px', opacity: 0.7 }}></i></span>
+                  <span className="dropdown-desc">Samsung, LG & Android TV in-room app</span>
                 </a>
               </li>
               <li className="dropdown-item">
-                <a href="#features-housekeeping" className="dropdown-link" onClick={handleLinkClick}>
+                <a href="#features-housekeeping" className="dropdown-link" onClick={() => handleLinkClick('home')}>
                   <span className="dropdown-title">Housekeeping Sync</span>
                   <span className="dropdown-desc">Real-time room status updates</span>
                 </a>
               </li>
               <li className="dropdown-item">
-                <a href="#features-pos" className="dropdown-link" onClick={handleLinkClick}>
+                <a href="#features-pos" className="dropdown-link" onClick={() => handleLinkClick('home')}>
                   <span className="dropdown-title">Point of Sale (POS)</span>
                   <span className="dropdown-desc">F&B, spa and activity billing routing</span>
                 </a>
               </li>
               <li className="dropdown-item">
-                <a href="#features-booking" className="dropdown-link" onClick={handleLinkClick}>
+                <a href="#features-booking" className="dropdown-link" onClick={() => handleLinkClick('home')}>
                   <span className="dropdown-title">Booking Engine</span>
                   <span className="dropdown-desc">Direct commission-free room bookings</span>
                 </a>
@@ -121,26 +146,32 @@ export default function Header() {
             <a 
               href="#best-features" 
               className="nav-link"
-              onClick={(e) => toggleDropdown('solutions', e)}
+              onClick={(e) => {
+                if (currentPage === 'about') {
+                  handleLinkClick('home');
+                } else {
+                  toggleDropdown('solutions', e);
+                }
+              }}
             >
               Solutions <i className="fas fa-chevron-down"></i>
             </a>
             <ul className="nav-dropdown">
               <li className="dropdown-item">
-                <a href="#demo-form" className="dropdown-link" onClick={handleLinkClick}>
+                <a href="#demo-form" className="dropdown-link" onClick={() => handleLinkClick('home')}>
                   <span className="dropdown-title">Resorts & Boutiques</span>
                   <span className="dropdown-desc">Customized guest experiences</span>
                 </a>
               </li>
               <li className="dropdown-item">
-                <a href="#demo-form" className="dropdown-link" onClick={handleLinkClick}>
+                <a href="#demo-form" className="dropdown-link" onClick={() => handleLinkClick('home')}>
                   <span className="dropdown-title">Independent Hotels</span>
                   <span className="dropdown-desc">Affordable, cloud PMS modules</span>
                 </a>
               </li>
               <li className="dropdown-item">
-                <a href="#tv-spotlight" className="dropdown-link" onClick={handleLinkClick}>
-                  <span className="dropdown-title">Smart Room Tech</span>
+                <a href={ENV.TV_APP_URL} target="_blank" rel="noopener noreferrer" className="dropdown-link" onClick={() => handleLinkClick('home')}>
+                  <span className="dropdown-title">Smart TV Application <i className="fas fa-external-link-alt" style={{ fontSize: '0.72rem', marginLeft: '4px', opacity: 0.7 }}></i></span>
                   <span className="dropdown-desc">Integrated guest casting & TV portal</span>
                 </a>
               </li>
@@ -148,20 +179,53 @@ export default function Header() {
           </li>
 
           <li className="nav-item">
-            <a href="#best-features" className="nav-link" onClick={handleLinkClick}>System Features</a>
+            <a 
+              href="#best-features" 
+              className="nav-link" 
+              onClick={() => handleLinkClick('home')}
+            >
+              System Features
+            </a>
           </li>
           <li className="nav-item">
-            <a href="#testimonials" className="nav-link" onClick={handleLinkClick}>Reviews</a>
+            <a 
+              href="#testimonials" 
+              className="nav-link" 
+              onClick={() => handleLinkClick('home')}
+            >
+              Reviews
+            </a>
           </li>
           <li className="nav-item">
-            <a href="#faqs" className="nav-link" onClick={handleLinkClick}>FAQ</a>
+            <a 
+              href="#faqs" 
+              className="nav-link" 
+              onClick={() => handleLinkClick('home')}
+            >
+              FAQ
+            </a>
+          </li>
+          <li className="nav-item">
+            <a 
+              href="#about" 
+              className={`nav-link ${currentPage === 'about' ? 'active-nav-link' : ''}`}
+              style={currentPage === 'about' ? { color: '#2563eb', fontWeight: '700' } : {}}
+              onClick={(e) => {
+                e.preventDefault();
+                window.location.hash = 'about';
+                handleLinkClick('about');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            >
+              About
+            </a>
           </li>
         </ul>
 
         {/* Header Action Buttons */}
         <div className="nav-actions">
-          <a href="https://tripgzio.com/login?redirect=https://tv.tripgzio.com" className="btn btn-text" id="loginBtn">Login</a>
-          <a href="#demo-form" className="btn btn-accent btn-sm" id="demoBtn" onClick={handleLinkClick}>Free Trial</a>
+          <a href={ENV.PMS_LOGIN_URL} className="btn btn-text" id="loginBtn">Login</a>
+          <a href="#demo-form" className="btn btn-accent btn-sm" id="demoBtn" onClick={() => handleLinkClick('home')}>Free Trial</a>
         </div>
 
         {/* Hamburger Toggle for Mobile */}

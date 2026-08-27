@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
+import { ENV } from '../config/env';
 
 type TabId = 'tabFrontDesk' | 'tabTVCast' | 'tabHousekeeping' | 'tabPOS' | 'tabBooking';
 
@@ -59,8 +60,8 @@ const tabs: TabContent[] = [
         'Live room folio inspection',
         'Express remote checkout & email receipt'
       ],
-      buttonText: 'Explore In-Room TV Tech',
-      buttonLink: '#tv-spotlight',
+      buttonText: 'Launch Smart TV App',
+      buttonLink: ENV.TV_APP_URL,
       image: '/images/guest_room_tv_cast.png',
       imageAlt: 'TripGzio TV Room Setup',
       urlBar: 'tv.tripgzio.com/?room=204',
@@ -206,10 +207,10 @@ export default function FeatureTabs() {
         {/* Section Heading */}
         <div className="text-center" style={{ marginBottom: '2.5rem' }}>
           <h2 className="section-title" id="featuresSectionTitle">
-            Complete Hospitality Operations & Guest Engagement Engine
+            Complete Hotel PMS Application & Guest Operations Suite
           </h2>
           <p className="section-subtitle max-w-xl" style={{ marginLeft: 'auto', marginRight: 'auto', marginBottom: 0 }}>
-            Empower your front desk, housekeeping staff, restaurant outlets, and in-room guests with real-time cloud synchronization.
+            Empower your front desk, housekeeping staff, restaurant outlets, and in-room guests with a real-time cloud PMS application.
           </p>
         </div>
 
@@ -232,7 +233,7 @@ export default function FeatureTabs() {
         <div className="features-tab-panel" id="featuresTabsContent">
           <div
             key={activeTab.id}
-            className={`feature-scroll-block ${isEven ? 'layout-reverse' : ''}`}
+            className={`feature-scroll-block tab-pane-transition ${isEven ? 'layout-reverse' : ''}`}
             id={`content-${activeTab.id}`}
           >
             {/* Text Content */}
@@ -250,8 +251,16 @@ export default function FeatureTabs() {
                 ))}
               </ul>
               
-              <a href={activeTab.buttonLink} className="btn btn-primary">
+              <a 
+                href={activeTab.buttonLink} 
+                className="btn btn-primary"
+                target={activeTab.buttonLink.startsWith('http') ? '_blank' : undefined}
+                rel={activeTab.buttonLink.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
                 {activeTab.buttonText}
+                {activeTab.buttonLink.startsWith('http') && (
+                  <i className="fas fa-external-link-alt" style={{ marginLeft: '8px', fontSize: '0.85rem' }}></i>
+                )}
               </a>
             </div>
 
@@ -272,7 +281,19 @@ export default function FeatureTabs() {
                   </div>
                 </div>
                 <div className="browser-content">
-                  <img src={activeTab.image} alt={activeTab.imageAlt} className="feature-block-img" />
+                  {activeTab.buttonLink.startsWith('http') ? (
+                    <a 
+                      href={activeTab.buttonLink} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      style={{ display: 'block', cursor: 'pointer' }}
+                      title="Click to launch Smart TV App"
+                    >
+                      <img src={activeTab.image} alt={activeTab.imageAlt} className="feature-block-img" />
+                    </a>
+                  ) : (
+                    <img src={activeTab.image} alt={activeTab.imageAlt} className="feature-block-img" />
+                  )}
                 </div>
               </div>
 
@@ -296,13 +317,13 @@ export default function FeatureTabs() {
         <div className="admin-showcase-section" style={{ marginTop: '5rem', paddingTop: '4rem', borderTop: '1px solid var(--border-light)' }}>
           <div className="text-center" style={{ marginBottom: '3rem' }}>
             <div className="hero-tag" style={{ marginBottom: '1rem', display: 'inline-flex' }}>
-              <i className="fas fa-user-shield"></i> ENTERPRISE ADMIN & GOVERNANCE
+              <i className="fas fa-user-shield"></i> ENTERPRISE PMS APPLICATION & GOVERNANCE
             </div>
             <h2 className="section-title">
-              Complete Multi-Property Admin Platform
+              Complete Multi-Property PMS Admin Platform
             </h2>
             <p className="section-subtitle max-w-xl" style={{ marginLeft: 'auto', marginRight: 'auto', marginBottom: 0 }}>
-              Deep operational insights, organization hierarchy trees, multi-city property administration, and a 4-tier escalation support network observed in live TripGzio PMS deployments.
+              Deep operational insights, organization hierarchy trees, multi-city property administration, and a 4-tier escalation support network in our enterprise PMS application.
             </p>
           </div>
 
