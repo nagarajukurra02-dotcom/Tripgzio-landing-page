@@ -1,35 +1,47 @@
-import { useState } from 'react';
+ï»¿interface DemoFormProps {
+  onOpenModal?: () => void;
+}
 
-export default function DemoForm() {
-  const [email, setEmail] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
+export default function DemoForm({ onOpenModal }: DemoFormProps) {
+  const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (email.trim()) {
-      setSubmitted(true);
+    if (onOpenModal) {
+      onOpenModal();
+    } else {
+      window.dispatchEvent(new CustomEvent('open-free-trial-modal'));
     }
   };
 
-  const handleReset = () => {
-    setEmail('');
-    setSubmitted(false);
-  };
-
   return (
-    <section className="section section-dark" id="demo-form" style={{ paddingTop: '5rem', paddingBottom: '5rem' }}>
-      <div className="container">
-        <div className="cta-banner" style={{
+    <section className="section section-dark" id="demo-form" style={{ paddingTop: '5rem', paddingBottom: '5.5rem' }}>
+      <div className="container" style={{ maxWidth: '960px', margin: '0 auto' }}>
+        <div style={{
           background: 'linear-gradient(135deg, #0d1e38 0%, #060e1a 100%)',
-          border: '1px solid rgba(56, 189, 248, 0.25)',
-          boxShadow: '0 25px 50px -12px rgba(2, 6, 23, 0.7), 0 0 35px rgba(37, 99, 235, 0.15)',
-          borderRadius: '28px'
+          border: '1px solid rgba(56, 189, 248, 0.28)',
+          boxShadow: '0 25px 50px -12px rgba(2, 6, 23, 0.8), 0 0 35px rgba(37, 99, 235, 0.15)',
+          borderRadius: '32px',
+          padding: '4rem 2.5rem',
+          textAlign: 'center',
+          position: 'relative',
+          overflow: 'hidden'
         }}>
+          {/* Subtle background glow effect */}
+          <div style={{
+            position: 'absolute',
+            top: '-50%',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: '450px',
+            height: '350px',
+            background: 'radial-gradient(circle, rgba(0, 216, 255, 0.15) 0%, rgba(37, 99, 235, 0) 70%)',
+            pointerEvents: 'none'
+          }}></div>
+
           <div style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
-            padding: '6px 16px',
+            padding: '6px 18px',
             borderRadius: '9999px',
             background: 'rgba(37, 99, 235, 0.15)',
             border: '1px solid rgba(56, 189, 248, 0.3)',
@@ -38,91 +50,70 @@ export default function DemoForm() {
             fontWeight: 600,
             marginBottom: '1.25rem'
           }}>
-            <i className="fas fa-sparkles"></i> 14-Day Free Trial · Instant Activation
+            <i className="fas fa-sparkles" style={{ color: '#00d8ff' }}></i> 14-Day Full Access Free Trial - Instant Activation
           </div>
 
-          <h2 style={{ fontSize: '2.5rem', fontWeight: 800, color: '#ffffff', marginBottom: '1rem', letterSpacing: '-0.02em' }}>
-            Transform Your Hotel Operations Today
+          <h2 style={{
+            fontSize: '2.5rem',
+            fontWeight: 800,
+            color: '#ffffff',
+            marginBottom: '1rem',
+            letterSpacing: '-0.025em',
+            lineHeight: 1.2
+          }}>
+            Ready to Transform Your Hotel Operations?
           </h2>
-          <p style={{ color: '#94a3b8', fontSize: '1.1rem', maxWidth: '640px', margin: '0 auto 2.5rem', lineHeight: '1.6' }}>
-            Experience how TripGzio unifies front desk management, room cleaning workflows, and interactive guest TV streaming into one unified hospitality cloud.
+          <p style={{
+            color: '#94a3b8',
+            fontSize: '1.1rem',
+            maxWidth: '640px',
+            margin: '0 auto 2.5rem',
+            lineHeight: '1.6'
+          }}>
+            Join forward-thinking hotels and boutique resorts streamlining front desk management, room cleaning workflows, and smart guest TV streaming with TripGzio.
           </p>
 
-          {!submitted ? (
-            <form className="cta-form" id="leadForm" onSubmit={handleSubmit} style={{
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(56, 189, 248, 0.3)',
-              borderRadius: '9999px',
-              padding: '6px',
-              boxShadow: '0 10px 25px rgba(0, 0, 0, 0.2)'
-            }}>
-              <input
-                type="email"
-                className="cta-input"
-                placeholder="Enter your business email address..."
-                required
-                id="leadEmailInput"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                style={{ padding: '0.9rem 1.5rem', color: '#ffffff' }}
-              />
-              <button 
-                type="submit" 
-                className="btn btn-accent" 
-                id="leadSubmitBtn"
-                style={{
-                  background: 'linear-gradient(135deg, #00d8ff 0%, #0284c7 100%)',
-                  color: '#060e1a',
-                  fontWeight: 700,
-                  boxShadow: '0 4px 20px rgba(0, 216, 255, 0.4)',
-                  borderRadius: '9999px',
-                  padding: '0.85rem 2rem'
-                }}
-              >
-                Get Started <i className="fas fa-arrow-right" style={{ marginLeft: '8px' }}></i>
-              </button>
-            </form>
-          ) : (
-            <div 
-              className="success-message" 
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+            <button
+              type="button"
+              id="ctaOpenTrialBtn"
+              onClick={handleClick}
               style={{
-                background: 'rgba(37, 99, 235, 0.12)',
-                border: '1px solid rgba(56, 189, 248, 0.4)',
-                padding: '2.5rem 2rem',
-                borderRadius: '20px',
-                marginTop: '1.5rem',
-                animation: 'fadeIn 0.5s ease-out',
-                textAlign: 'center',
-                boxShadow: '0 10px 30px rgba(0, 216, 255, 0.15)'
+                background: 'linear-gradient(135deg, #00d8ff 0%, #0284c7 100%)',
+                color: '#060e1a',
+                fontWeight: 700,
+                fontSize: '1.1rem',
+                border: 'none',
+                borderRadius: '9999px',
+                padding: '1.1rem 3.2rem',
+                boxShadow: '0 8px 30px rgba(0, 216, 255, 0.45)',
+                cursor: 'pointer',
+                transition: 'transform 0.2s, box-shadow 0.2s',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '10px'
               }}
+              onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.03)')}
+              onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
             >
-              <i 
-                className="fas fa-check-circle" 
-                style={{ 
-                  color: '#00d8ff', 
-                  fontSize: '2.8rem', 
-                  marginBottom: '1rem',
-                  display: 'block'
-                }}
-              ></i>
-              <h3 style={{ color: '#ffffff', marginBottom: '0.5rem', fontSize: '1.4rem' }}>Thank You for Registering!</h3>
-              <p style={{ color: '#94a3b8', fontSize: '0.95rem', marginBottom: '1.5rem' }}>
-                Our hotel operations consultant will contact you at <strong style={{ color: '#38bdf8' }}>{email}</strong> within the next 24 hours.
-              </p>
-              <button 
-                type="button" 
-                className="btn btn-outline btn-sm" 
-                onClick={handleReset}
-                style={{
-                  margin: '0 auto',
-                  borderColor: 'rgba(56, 189, 248, 0.4)',
-                  color: '#38bdf8'
-                }}
-              >
-                Submit another email
-              </button>
+              Start 14-Day Free Trial <i className="fas fa-arrow-right"></i>
+            </button>
+
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '20px',
+              color: '#64748b',
+              fontSize: '0.85rem',
+              marginTop: '0.5rem',
+              flexWrap: 'wrap'
+            }}>
+              <span><i className="fas fa-check" style={{ color: '#00d8ff', marginRight: '6px' }}></i> No credit card required</span>
+              <span><i className="fas fa-check" style={{ color: '#00d8ff', marginRight: '6px' }}></i> Instant cloud setup</span>
+              <span><i className="fas fa-check" style={{ color: '#00d8ff', marginRight: '6px' }}></i> 24/7 dedicated support</span>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </section>

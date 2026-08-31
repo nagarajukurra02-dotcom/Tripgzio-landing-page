@@ -1,12 +1,13 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { ENV } from '../config/env';
 
 interface HeaderProps {
   currentPage?: 'home' | 'about';
   onNavigate?: (page: 'home' | 'about') => void;
+  onOpenTrialModal?: () => void;
 }
 
-export default function Header({ currentPage = 'home', onNavigate }: HeaderProps) {
+export default function Header({ currentPage = 'home', onNavigate, onOpenTrialModal }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileActive, setIsMobileActive] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -53,6 +54,17 @@ export default function Header({ currentPage = 'home', onNavigate }: HeaderProps
     setActiveDropdown(null);
     if (onNavigate) {
       onNavigate(targetPage);
+    }
+  };
+
+  const handleTrialClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsMobileActive(false);
+    setActiveDropdown(null);
+    if (onOpenTrialModal) {
+      onOpenTrialModal();
+    } else {
+      window.dispatchEvent(new CustomEvent('open-free-trial-modal'));
     }
   };
 
@@ -158,13 +170,13 @@ export default function Header({ currentPage = 'home', onNavigate }: HeaderProps
             </a>
             <ul className="nav-dropdown">
               <li className="dropdown-item">
-                <a href="#demo-form" className="dropdown-link" onClick={() => handleLinkClick('home')}>
+                <a href="#demo-form" className="dropdown-link" onClick={handleTrialClick}>
                   <span className="dropdown-title">Resorts & Boutiques</span>
                   <span className="dropdown-desc">Customized guest experiences</span>
                 </a>
               </li>
               <li className="dropdown-item">
-                <a href="#demo-form" className="dropdown-link" onClick={() => handleLinkClick('home')}>
+                <a href="#demo-form" className="dropdown-link" onClick={handleTrialClick}>
                   <span className="dropdown-title">Independent Hotels</span>
                   <span className="dropdown-desc">Affordable, cloud PMS modules</span>
                 </a>
@@ -222,10 +234,17 @@ export default function Header({ currentPage = 'home', onNavigate }: HeaderProps
           </li>
         </ul>
 
-        {/* Header Action Buttons */}
+        {/* Header Action Button (Free Trial Only) */}
         <div className="nav-actions">
-          <a href={ENV.PMS_LOGIN_URL} className="btn btn-text" id="loginBtn">Login</a>
-          <a href="#demo-form" className="btn btn-accent btn-sm" id="demoBtn" onClick={() => handleLinkClick('home')}>Free Trial</a>
+          <button
+            type="button"
+            className="btn btn-accent btn-sm"
+            id="demoBtn"
+            onClick={handleTrialClick}
+            style={{ cursor: 'pointer', border: 'none' }}
+          >
+            Free Trial
+          </button>
         </div>
 
         {/* Hamburger Toggle for Mobile */}

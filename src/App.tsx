@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import FeatureTabs from './components/FeatureTabs';
@@ -7,11 +7,13 @@ import FAQ from './components/FAQ';
 import DemoForm from './components/DemoForm';
 import Footer from './components/Footer';
 import AboutPage from './components/AboutPage';
+import FreeTrialModal from './components/FreeTrialModal';
 import { ENV } from './config/env';
 
 export default function App() {
   const [showPromo, setShowPromo] = useState(true);
   const [currentPage, setCurrentPage] = useState<'home' | 'about'>('home');
+  const [isTrialModalOpen, setIsTrialModalOpen] = useState(false);
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -33,8 +35,13 @@ export default function App() {
     checkHash();
     window.addEventListener('hashchange', checkHash);
 
+    // Global event listener to open trial modal from any child component
+    const handleOpenModal = () => setIsTrialModalOpen(true);
+    window.addEventListener('open-free-trial-modal', handleOpenModal);
+
     return () => {
       window.removeEventListener('hashchange', checkHash);
+      window.removeEventListener('open-free-trial-modal', handleOpenModal);
     };
   }, []);
 
@@ -53,11 +60,17 @@ export default function App() {
 
   return (
     <div className="app-root">
+      {/* 14-Day Free Trial Modal (Displayed only when a user clicks Free Trial) */}
+      <FreeTrialModal 
+        isOpen={isTrialModalOpen} 
+        onClose={() => setIsTrialModalOpen(false)} 
+      />
+
       {/* Promo Top Alert Banner */}
       {showPromo && (
         <div className="alert-banner" id="promoBanner">
           <span>
-            🚀 <strong>TripGzio Cloud PMS Application & Smart TV Ecosystem:</strong> Streamline front desk, housekeeping & in-room guest casting!
+            ✨ <strong>TripGzio Cloud PMS Application & Smart TV Ecosystem:</strong> Streamline front desk, housekeeping & in-room guest casting!
           </span>
           <a href={ENV.TV_APP_URL} target="_blank" rel="noopener noreferrer">
             Launch Smart TV App <i className="fas fa-arrow-right"></i>
@@ -69,11 +82,14 @@ export default function App() {
             style={{
               background: 'none',
               border: 'none',
-              color: '#ffffff',
-              marginLeft: '1rem',
+              color: 'rgba(255,255,255,0.8)',
               cursor: 'pointer',
-              fontSize: '1rem',
-              opacity: 0.8,
+              marginLeft: '1rem',
+              padding: '0.25rem',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '0.9rem',
               transition: 'opacity 0.2s'
             }}
             onMouseEnter={(e) => (e.currentTarget.style.opacity = '1')}
@@ -85,7 +101,11 @@ export default function App() {
       )}
 
       {/* Header Navigation */}
-      <Header currentPage={currentPage} onNavigate={handleNavigate} />
+      <Header 
+        currentPage={currentPage} 
+        onNavigate={handleNavigate} 
+        onOpenTrialModal={() => setIsTrialModalOpen(true)}
+      />
 
       {currentPage === 'about' ? (
         /* Dedicated About TripGzio PMS & Gigglezen Technologies Page */
@@ -94,7 +114,7 @@ export default function App() {
         /* Home Landing Page */
         <>
           {/* Hero Section */}
-          <Hero />
+          <Hero onOpenTrialModal={() => setIsTrialModalOpen(true)} />
 
           {/* Trusted Logos Section */}
           <section className="logos-section text-center" id="logosSection">
@@ -111,7 +131,7 @@ export default function App() {
           </section>
 
           {/* Core Features Tab Switcher Section */}
-          <FeatureTabs />
+          <FeatureTabs onOpenTrialModal={() => setIsTrialModalOpen(true)} />
 
           {/* TripGzio TV Spotlight Section */}
           <section className="section section-dark" id="tv-spotlight">
@@ -156,7 +176,7 @@ export default function App() {
             </div>
           </section>
 
-          {/* Secondary Features Grid ("Engineered for Operational Excellence & Revenue Growth") */}
+          {/* Secondary Features Grid */}
           <section className="section section-light" id="best-features">
             <div className="container text-center">
               <h2 className="section-title">Engineered for Operational Excellence & Revenue Growth</h2>
@@ -216,8 +236,8 @@ export default function App() {
           {/* FAQ Section */}
           <FAQ />
 
-          {/* Request a Demo Form Block */}
-          <DemoForm />
+          {/* Request a Trial CTA Banner Block */}
+          <DemoForm onOpenModal={() => setIsTrialModalOpen(true)} />
         </>
       )}
 
